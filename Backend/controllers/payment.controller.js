@@ -70,9 +70,43 @@ if (!updatedOrder) {
     message: "Order not found",
   });
 }
+ console.log("updatedOrder.orderdetail   = ",  updatedOrder.orderdetail);
 
-let productids = updatedOrder.orderdetail.map((ittr) => ittr.productid)
-console.log("let productids = productdata.map((ittr) => ittr.productid) = ",productids);
+let quantity = updatedOrder.orderdetail.map((ittr) => {return {productid :ittr.productid, quantity :ittr.quantity}} )
+ console.log("quantity   = ",  quantity);
+
+// const quantityManage = await productdb.bulkWrite(
+//     quantity.map(([productId, qty]) => ({
+//         updateOne: {
+//             filter: {
+//                 _id: productId,
+//                 quantity: { $gte: qty }
+//             },
+//             update: {
+//                 $inc: {
+//                     quantity: -Number(qty)
+//                 }
+//             }
+//         }
+//     }))
+// );
+
+for (const item of quantity) {
+    await productdb.findByIdAndUpdate(
+        item.productid,
+        {
+            $inc: {
+                stock: -item.quantity
+            }
+        },
+        { new: true }
+    );
+}
+
+// console.log("Stock Updated:", quantityManage);
+ 
+let productids = updatedOrder.orderdetail.map((ittr) => ittr.productid);
+// console.log("let productids = productdata.map((ittr) => ittr.productid) = ",productids);
 
  let ksajbakjb = await cartsdb.updateMany({ userid: id }, { $pull: { cartData: { productid: { $in: productids } } } })
 

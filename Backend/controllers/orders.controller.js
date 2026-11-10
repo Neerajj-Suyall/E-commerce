@@ -69,7 +69,7 @@ const cartOrder = async (req, res) => {
        let productids = productdata.map((ittr) => ittr.productid)
 
        let result = await productdb.find({ _id: { $in: productids } });
-       // console.log("result result result = ",result);
+       console.log("result result result = ",result);
        let finalResult = result.map(e => {
               const value = productdata.find(ittr => e._id == ittr.productid)
               console.log("value", e);
