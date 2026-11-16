@@ -155,28 +155,64 @@ function Cart() {
                 }
         }
 
-        return (
-                <div className=" home_main" onClick={cartClick}>
+       return (
+        <div
+                className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8"
+                onClick={cartClick}
+        >
+                <div className="mx-auto max-w-6xl">
 
-                        <div>
-                                {(cartDetails?.length >= 1) &&
-                                        cartDetails.map((ittr, index) => (
-                                                <CartElement ittr={ittr} />
-                                        ))
-                                }
+                        {/* Page Title */}
+                        <div className="mb-6 flex items-end justify-between">
+                                <div>
+                                        <h1 className="text-2xl font-bold text-stone-800 sm:text-3xl">My Cart</h1>
+                                        <p className="mt-1 text-sm text-stone-500 sm:text-base">
+                                                {cartDetails?.length >= 1
+                                                        ? `${cartDetails.length} item${cartDetails.length > 1 ? "s" : ""} in your cart`
+                                                        : "Review the items you added"}
+                                        </p>
+                                </div>
                         </div>
 
-                        <div>
-                                {(cartDetails?.length == 0) &&
+                        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
 
-                                        <h1 className="text-9xl">Cart Empty</h1>
-                                }
-                        </div>
-                        <div>  {(cartRedux) &&
-                                <CartSelect cartDetails={cartDetails} setCartDetails={setCartDetails} />}
+                                {/* ================= LEFT: CART ITEMS ================= */}
+                                <div className="space-y-4 lg:col-span-2">
+                                        {(cartDetails?.length >= 1) &&
+                                                cartDetails.map((ittr, index) => (
+                                                        <CartElement key={index} ittr={ittr} />
+                                                ))
+                                        }
+
+                                        {/* Empty State */}
+                                        {(cartDetails?.length == 0) &&
+                                                <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-200 bg-white px-6 py-14 text-center shadow-lg sm:py-20">
+                                                        <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-amber-100 text-4xl sm:h-24 sm:w-24 sm:text-5xl">
+                                                                🛒
+                                                        </div>
+                                                        <h2 className="text-2xl font-bold text-stone-800 sm:text-3xl">Your cart is empty</h2>
+                                                        <p className="mt-2 max-w-sm text-sm text-stone-500 sm:text-base">
+                                                                Looks like you haven't added anything yet. Start shopping to fill it up!
+                                                        </p>
+                                                        <Link
+                                                                to="/App/Home"
+                                                                className="mt-6 inline-block rounded-xl bg-amber-600 px-8 py-3 font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95"
+                                                        >
+                                                                Continue Shopping
+                                                        </Link>
+                                                </div>
+                                        }
+                                </div>
+
+                                {/* ================= RIGHT: SELECT / SUMMARY ================= */}
+                                <div className="lg:col-span-1">
+                                        {(cartRedux) &&
+                                                <CartSelect cartDetails={cartDetails} setCartDetails={setCartDetails} />}
+                                </div>
                         </div>
                 </div>
-        )
+        </div>
+)
 }
 
 export default Cart

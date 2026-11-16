@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 
-import "../App.css"
+// import "../App.css"
 
 function Booking() {
         const { id } = useParams();
@@ -32,6 +32,9 @@ function Booking() {
         const [useOldAddress, setUseOldAddress] = useState(false); // db adress
         const [findAddress, setFindAddress] = useState('');  // yai sirf index deta hai
         const [selectedAddress, setSelectedAddress] = useState('');  // final address for this product 
+        const [activeImg, setActiveImg] = useState(0);
+
+const inputCls = "w-full rounded-xl border border-stone-300 bg-[#FCF5EA]/60 px-4 py-3 text-sm text-stone-800 placeholder-stone-400 outline-none transition-all duration-200 focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-200 sm:text-base";
 
 
         const handleSaveAddress = (e => {
@@ -178,173 +181,258 @@ function Booking() {
         // }, [findAddress])
 
 
-        return (
-                <div className="min-h-screen bg-gray-50 p-6">
-                        <div className="max-w-screen-lg mx-auto bg-white p-8 rounded-xl shadow-lg">
+       return (
+        <div className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-32 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pb-12">
+                <div className="mx-auto max-w-6xl">
 
-                                {/* Product Section */}
-                                {(product?.length == 1) &&
-                                        <div className="flex gap-8 mb-8">
-                                                <img src={image[product[0]?.category[0] + (Math.floor(Math.random() * 10) + 1)]} alt={product[0].name} className="w-1/3 rounded-lg shadow-md" />
-                                                <div className="flex-1">
+                        {/* Page Title */}
+                        <div className="mb-6">
+                                <h1 className="text-2xl font-bold text-stone-800 sm:text-3xl">Checkout</h1>
+                                <p className="mt-1 text-sm text-stone-500 sm:text-base">Review your item and confirm shipping details</p>
+                        </div>
 
-                                                        <h2 className="text-3xl font-bold text-gray-800 mb-4">{product[0].name}</h2>
-                                                        <p className="text-gray-600 mb-4">{product[0].description}</p>
-                                                        <p className="text-xl font-semibold text-gray-800 mb-4">₹{product[0].price}</p>
-                                                        <p className="text-xl font-semibold text-gray-800 mb-4">stock :{product[0].stock}</p>
+                        <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
 
-                                                        {/* Quantity Selector */}
+                                {/* ================= LEFT: PRODUCT ================= */}
+                                <div className="lg:col-span-2">
+                                        {(product?.length == 1) &&
+                                                <div className="rounded-2xl border border-amber-200 bg-white p-4 shadow-lg sm:p-5 lg:sticky lg:top-24">
 
-                                                        <div className="flex items-center gap-4 rounded-lg text-3xl  font-bold" >
-                                                                <button className="px-5 py-2 transition ease-in-out bg-gray-200 hover:bg-gray-300 hover:border-cyan-500 rounded-lg  border-2 border-gray-400 active:text-white active:bg-red-400 " onClick={handleSubQuantity}>-</button>
-                                                                <span className="px-4 ">{quantity}</span>
-                                                                <button className="px-4 py-2 transition ease-in-out  bg-gray-200 hover:bg-gray-300 hover:border-cyan-500 rounded-lg border-2 border-gray-400 active:text-white active:bg-green-400 " onClick={handleAddQuantity}>+</button>
+                                                        {/* Main Image */}
+                                                        <div className="overflow-hidden rounded-xl bg-[#FCF5EA]">
+                                                                <img
+                                                                        src={product[0].images?.[activeImg] || product[0].images?.[0]}
+                                                                        alt={product[0].name}
+                                                                        className="h-64 w-full object-cover sm:h-80 lg:h-72"
+                                                                />
                                                         </div>
 
-                                                        {/* Total Price */}
-                                                        <p className="text-lg font-semibold text-gray-800 mb-6">Total Price: ₹{totalPrice ? totalPrice : product[0].price}</p>
+                                                        {/* Thumbnails */}
+                                                        {product[0].images?.filter(Boolean).length > 1 &&
+                                                                <div className="mt-3 grid grid-cols-5 gap-2">
+                                                                        {product[0].images.slice(0, 10).map((img, index) => (
+                                                                                img &&
+                                                                                <button
+                                                                                        key={index}
+                                                                                        type="button"
+                                                                                        onClick={() => setActiveImg(index)}
+                                                                                        className={`overflow-hidden rounded-lg border-2 transition-all duration-200 hover:border-amber-500 active:scale-95 ${activeImg === index
+                                                                                                ? "border-amber-600 ring-2 ring-amber-200"
+                                                                                                : "border-stone-200"
+                                                                                                }`}
+                                                                                >
+                                                                                        <img
+                                                                                                src={img}
+                                                                                                alt={`${product[0].name} ${index + 1}`}
+                                                                                                className="h-12 w-full object-cover sm:h-14"
+                                                                                        />
+                                                                                </button>
+                                                                        ))}
+                                                                </div>
+                                                        }
 
-                                                        {/* Add to Cart Button */}
+                                                        {/* Info */}
+                                                        <div className="mt-5">
+                                                                <h2 className="text-xl font-bold text-stone-800 sm:text-2xl">{product[0].name}</h2>
+                                                                <p className="mt-2 text-sm leading-relaxed text-stone-600">{product[0].description}</p>
 
+                                                                <div className="mt-4 flex flex-wrap items-center gap-3">
+                                                                        <span className="text-2xl font-bold text-amber-700">₹{product[0].price}</span>
+                                                                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${product[0].stock <= 5
+                                                                                ? "bg-red-100 text-red-700"
+                                                                                : "bg-green-100 text-green-700"
+                                                                                }`}>
+                                                                                {product[0].stock <= 5 ? `Only ${product[0].stock} left` : `In stock: ${product[0].stock}`}
+                                                                        </span>
+                                                                </div>
+                                                        </div>
                                                 </div>
-                                        </div>}
+                                        }
+                                </div>
 
+                                {/* ================= RIGHT: ADDRESS + SUMMARY ================= */}
+                                <div className="space-y-6 lg:col-span-3">
 
-                                {/* Shipping Address Form */}
-                                <div className="border-t pt-6">
-                                        <h3 className="text-2xl font-semibold text-gray-800 mb-6">Shipping Address</h3>
+                                        {/* Shipping Address Card */}
+                                        <div className="rounded-2xl border border-amber-200 bg-white p-4 shadow-lg sm:p-6">
+                                                <div className="mb-5 flex items-center gap-3">
+                                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-lg">📍</div>
+                                                        <h3 className="text-lg font-semibold text-stone-800 sm:text-xl">Shipping Address</h3>
+                                                </div>
 
-                                        {/* Option to Select Old Address or Enter New Address */}
-                                        <div className="mb-6">
-                                                <label className="inline-flex items-center">
+                                                {/* Toggle */}
+                                                <label className="mb-5 flex cursor-pointer items-center gap-3 rounded-xl bg-[#FCF5EA] px-4 py-3">
                                                         <input
                                                                 type="checkbox"
                                                                 checked={useOldAddress}
                                                                 onChange={() => setUseOldAddress(!useOldAddress)}
-                                                                className="form-checkbox h-5 w-5 text-indigo-600"
+                                                                className="h-5 w-5 cursor-pointer accent-amber-600"
                                                         />
-                                                        <span className="ml-2 text-sm font-medium text-gray-700">Use new address</span>
+                                                        <span className="text-sm font-medium text-stone-700 sm:text-base">Use new address</span>
                                                 </label>
+
+                                                {useOldAddress ? (
+                                                        /* New Address Form */
+                                                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                                                <div className="sm:col-span-2">
+                                                                        <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-stone-700">Full Name</label>
+                                                                        <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder="John Doe" className={inputCls} />
+                                                                </div>
+
+                                                                <div className="sm:col-span-2">
+                                                                        <label htmlFor="address" className="mb-1.5 block text-sm font-medium text-stone-700">Address</label>
+                                                                        <input type="text" id="address" value={address} onChange={(e) => setAddress(e.target.value)} required placeholder="House no, street, area" className={inputCls} />
+                                                                </div>
+
+                                                                <div>
+                                                                        <label htmlFor="city" className="mb-1.5 block text-sm font-medium text-stone-700">City</label>
+                                                                        <input type="text" id="city" value={city} onChange={(e) => setCity(e.target.value)} required className={inputCls} />
+                                                                </div>
+
+                                                                <div>
+                                                                        <label htmlFor="state" className="mb-1.5 block text-sm font-medium text-stone-700">State</label>
+                                                                        <input type="text" id="state" value={state} onChange={(e) => setState(e.target.value)} required className={inputCls} />
+                                                                </div>
+
+                                                                <div>
+                                                                        <label htmlFor="zip" className="mb-1.5 block text-sm font-medium text-stone-700">ZIP Code</label>
+                                                                        <input type="text" id="zip" value={zip} onChange={(e) => setZip(e.target.value)} required className={inputCls} />
+                                                                </div>
+
+                                                                <div>
+                                                                        <label htmlFor="phoneNo" className="mb-1.5 block text-sm font-medium text-stone-700">Mobile no.</label>
+                                                                        <input type="number" id="phoneNo" value={phoneNo} onChange={(e) => setPhoneNo(e.target.value)} required className={inputCls} />
+                                                                </div>
+
+                                                                <div className="mt-1 sm:col-span-2">
+                                                                        <button
+                                                                                onClick={handleSaveAddress}
+                                                                                className="w-full rounded-xl border-2 border-amber-600 px-6 py-3 font-semibold text-amber-700 transition-all duration-200 hover:bg-amber-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-300 active:scale-95"
+                                                                        >
+                                                                                Save address
+                                                                        </button>
+                                                                </div>
+                                                        </div>
+                                                ) : (
+                                                        /* Saved Addresses as Cards */
+                                                        <div>
+                                                                <p className="mb-3 text-sm font-medium text-stone-700">Select a saved address</p>
+
+                                                                {(!oldAddresses || oldAddresses.length === 0) &&
+                                                                        <div className="rounded-xl border-2 border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
+                                                                                No saved address found. Tick "Use new address" to add one.
+                                                                        </div>
+                                                                }
+
+                                                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                                                        {oldAddresses?.map((address, index) => (
+                                                                                <button
+                                                                                        key={index}
+                                                                                        type="button"
+                                                                                        onClick={() => {
+                                                                                                setSelectedAddress(oldAddresses[index]);
+                                                                                                setFindAddress(String(index))
+                                                                                        }}
+                                                                                        className={`relative rounded-xl border-2 p-4 text-left transition-all duration-200 hover:border-amber-500 hover:shadow-md active:scale-[0.98] ${String(findAddress) === String(index)
+                                                                                                ? "border-amber-600 bg-amber-50 ring-2 ring-amber-200"
+                                                                                                : "border-stone-200 bg-white"
+                                                                                                }`}
+                                                                                >
+                                                                                        {String(findAddress) === String(index) &&
+                                                                                                <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-amber-600 text-xs text-white">✓</span>
+                                                                                        }
+                                                                                        <p className="pr-8 font-semibold text-stone-800">{address.name}</p>
+                                                                                        <p className="mt-1 text-sm text-stone-600">{address.address}</p>
+                                                                                        <p className="text-sm text-stone-600">{address.city}, {address.state} - {address.zip}</p>
+                                                                                </button>
+                                                                        ))}
+                                                                </div>
+                                                        </div>
+                                                )}
                                         </div>
 
-                                        {/* If User Wants to Use Old Address, Show Dropdown */}
-                                        {useOldAddress ? (
-                                                // New Address Fields if User Doesn't Choose Old Address
-                                                <div className="space-y-4">
-                                                        <div>
-                                                                <label htmlFor="name" className="block text-sm font-medium text-gray-700">Full Name</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="name"
-                                                                        value={name}
-                                                                        onChange={(e) => setName(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
+                                        {/* Order Summary Card */}
+                                        {(product?.length == 1) &&
+                                                <div className="rounded-2xl border border-amber-200 bg-white p-4 shadow-lg sm:p-6">
+                                                        <h3 className="mb-4 text-lg font-semibold text-stone-800 sm:text-xl">Order Summary</h3>
+
+                                                        {/* Quantity */}
+                                                        <div className="flex items-center justify-between border-b border-stone-100 pb-4">
+                                                                <span className="text-sm font-medium text-stone-700 sm:text-base">Quantity</span>
+                                                                <div className="flex items-center gap-3">
+                                                                        <button
+                                                                                className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-stone-300 bg-[#FCF5EA] text-xl font-bold text-stone-700 transition-all duration-200 hover:border-amber-500 hover:bg-amber-100 active:scale-95 active:bg-red-400 active:text-white"
+                                                                                onClick={handleSubQuantity}
+                                                                        >
+                                                                                -
+                                                                        </button>
+                                                                        <span className="min-w-[2rem] text-center text-xl font-bold text-stone-800">{quantity}</span>
+                                                                        <button
+                                                                                className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-stone-300 bg-[#FCF5EA] text-xl font-bold text-stone-700 transition-all duration-200 hover:border-amber-500 hover:bg-amber-100 active:scale-95 active:bg-green-500 active:text-white"
+                                                                                onClick={handleAddQuantity}
+                                                                        >
+                                                                                +
+                                                                        </button>
+                                                                </div>
                                                         </div>
 
-                                                        <div>
-                                                                <label htmlFor="address" className="block text-sm font-medium text-gray-700">Address</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="address"
-                                                                        value={address}
-                                                                        onChange={(e) => setAddress(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
+                                                        {/* Price Rows */}
+                                                        <div className="space-y-2 py-4 text-sm sm:text-base">
+                                                                <div className="flex justify-between text-stone-600">
+                                                                        <span>Price per item</span>
+                                                                        <span>₹{product[0].price}</span>
+                                                                </div>
+                                                                <div className="flex justify-between text-stone-600">
+                                                                        <span>Items</span>
+                                                                        <span>× {quantity}</span>
+                                                                </div>
                                                         </div>
 
-                                                        <div>
-                                                                <label htmlFor="city" className="block text-sm font-medium text-gray-700">City</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="city"
-                                                                        value={city}
-                                                                        onChange={(e) => setCity(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
+                                                        <div className="flex items-center justify-between rounded-xl bg-[#FCF5EA] px-4 py-3">
+                                                                <span className="font-semibold text-stone-800">Total</span>
+                                                                <span className="text-2xl font-bold text-amber-700">₹{totalPrice ? totalPrice : product[0].price}</span>
                                                         </div>
 
-                                                        <div>
-                                                                <label htmlFor="state" className="block text-sm font-medium text-gray-700">State</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="state"
-                                                                        value={state}
-                                                                        onChange={(e) => setState(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
-                                                        </div>
-
-                                                        <div>
-                                                                <label htmlFor="zip" className="block text-sm font-medium text-gray-700">ZIP Code</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="zip"
-                                                                        value={zip}
-                                                                        onChange={(e) => setZip(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
-                                                        </div>
-
-                                                        <div>
-                                                                <label htmlFor="phoneNo" className="block text-sm font-medium text-gray-700">Mobile no.</label>
-                                                                <input
-                                                                        type="number"
-                                                                        id="phoneNo"
-                                                                        value={phoneNo}
-                                                                        onChange={(e) => setPhoneNo(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
-                                                        </div>
-
-                                                        <div className="mt-6">
+                                                        {/* Desktop Buttons (mobile par sticky bar dikhega) */}
+                                                        <div className="mt-5 hidden lg:block">
                                                                 <button
-                                                                        // onClick={() => { handlePlaceOrder() }}
-                                                                        onClick={handleSaveAddress}
-                                                                        className="px-6 py-3 bg-blue-600 text-white rounded-lg w-full hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                                                        className="w-full rounded-xl bg-amber-600 px-6 py-4 text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95"
+                                                                        onClick={handlePlaceOrder}
                                                                 >
-                                                                        Save address
+                                                                        Place Order
+                                                                </button>
+                                                                <button className="mt-3 w-full rounded-xl py-2 text-sm font-semibold text-stone-500 transition-colors duration-200 hover:text-red-600">
+                                                                        Cancel
                                                                 </button>
                                                         </div>
                                                 </div>
-                                        ) : (
-                                                <div className="mb-4">
-                                                        <label htmlFor="old-address" className="block text-sm font-medium text-gray-700">Select Old Address</label>
-                                                        <select
-                                                                id="old-address"
-                                                                value={findAddress}
-                                                                onChange={(e) => {
-                                                                        setSelectedAddress(oldAddresses[e.target.value]);
-                                                                        setFindAddress(e.target.value)
-                                                                }}
-                                                                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                        >
-                                                                <option value="">Select Address</option>
-                                                                {oldAddresses?.map((address, index) => (
-                                                                        <option key={index} value={index}>
-                                                                                {address.name}, {address.address}, {address.city}, {address.state} - {address.zip}
-                                                                        </option>
-                                                                ))}
-                                                        </select>
-                                                </div>
-                                        )}
-                                        <button className="px-6 py-3 mt-6 bg-red-300 text-black font-bold rounded-lg border-2 border-transparent w-full  hover:bg-red-400 hover:border-cyan-400 active:text-black active:border-black">
+                                        }
+                                </div>
+                        </div>
+                </div>
+
+                {/* ================= MOBILE STICKY BAR ================= */}
+                {(product?.length == 1) &&
+                        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-amber-200 bg-white/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
+                                <div className="mx-auto flex max-w-xl items-center gap-3">
+                                        <div className="flex-1">
+                                                <p className="text-xs text-stone-500">Total</p>
+                                                <p className="text-xl font-bold text-amber-700">₹{totalPrice ? totalPrice : product[0].price}</p>
+                                        </div>
+                                        <button className="rounded-xl px-3 py-3 text-sm font-semibold text-stone-500 hover:text-red-600">
                                                 Cancel
                                         </button>
-
-                                        <button className="px-6 py-3 mt-6 bg-green-400 text-black font-bold border-2 border-transparent rounded-lg w-full hover:bg-green-500 hover:border-cyan-400 active:text-white active:border-black" onClick={handlePlaceOrder} >
+                                        <button
+                                                className="rounded-xl bg-amber-600 px-6 py-3 font-bold text-white shadow-md transition-all duration-200 hover:bg-amber-700 active:scale-95"
+                                                onClick={handlePlaceOrder}
+                                        >
                                                 Place Order
                                         </button>
                                 </div>
                         </div>
-                </div>
-        );
+                }
+        </div>
+);
 };
 
 export default Booking 

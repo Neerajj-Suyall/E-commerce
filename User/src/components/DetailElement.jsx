@@ -77,30 +77,66 @@ function DetailElement() {
 
 
         return (
-                <div  onClick={handleClick}>
-                        <div className='home_main'>
-                                {
-                                        (datas?.length >= 1) &&
+        <div
+                className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8"
+                onClick={handleClick}
+        >
+                <div className="mx-auto max-w-7xl">
 
-                                        datas.map((ittr, index) => (
-                                                <Card  ittr={ittr} imgsrc={ittr.category[0] + (Math.floor(Math.random() * 10) + 1)}  />
+                        {/* Page Title */}
+                        <div className="mb-6">
+                                <h1 className="text-2xl font-bold text-stone-800 sm:text-3xl">Search Results</h1>
+                                <p className="mt-1 text-sm text-stone-500 sm:text-base">
+                                        Showing results for{" "}
+                                        <span className="font-semibold capitalize text-amber-700">"{Searching}"</span>
+                                </p>
+                        </div>
 
-                                        ))
+                        {/* Products Grid */}
+                        {(datas?.length >= 1) &&
+                                <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                                        {datas.map((ittr, index) => (
+                                                <Card key={ittr?._id || index} ittr={ittr} imgsrc={ittr.category[0] + (Math.floor(Math.random() * 10) + 1)} />
+                                        ))}
+                                </div>
+                        }
+
+                        {/* Empty State */}
+                        {(datas?.length === 0) &&
+                                <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-200 bg-white px-6 py-14 text-center shadow-lg sm:py-20">
+                                        <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-amber-100 text-4xl sm:h-24 sm:w-24 sm:text-5xl">
+                                                🔍
+                                        </div>
+                                        <h2 className="text-xl font-bold text-stone-800 sm:text-2xl">No products found</h2>
+                                        <p className="mt-2 max-w-sm text-sm text-stone-500 sm:text-base">
+                                                We couldn't find anything for "{Searching}". Try a different keyword.
+                                        </p>
+                                </div>
+                        }
+
+                        {/* Pagination */}
+                        <div className="mt-8 flex flex-row items-center justify-center gap-3 sm:gap-5">
+                                {(count != datas?.length) &&
+                                        <button
+                                                className="rounded-xl border-2 border-amber-600 bg-white px-5 py-2.5 text-sm font-semibold text-amber-700 shadow-sm transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95 sm:px-8 sm:text-base"
+                                                id="Previous"
+                                        >
+                                                ← Previous
+                                        </button>
+                                }
+
+                                {(datas?.length == 28 && count >= datas?.length) &&
+                                        <button
+                                                className="rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95 sm:px-8 sm:text-base"
+                                                id="Next"
+                                        >
+                                                Next →
+                                        </button>
                                 }
                         </div>
-                        <div className=" flex flex-row justify-center items-center gap-5">
-
-                                        {(count != datas?.length ) &&
-                                                <button className=" h-fit py-2 px-4 rounded-md border hover:bg-blue-100 active:bg-cyan-100 active:border-cyan-600  font-semibold text-2xl" id="Previous">Previous</button>
-                                        }
-
-                                        {(datas?.length == 28 && count >= datas?.length ) &&
-                                                <button className=" h-fit py-2 px-4 rounded-md border hover:bg-blue-100 active:bg-cyan-100 active:border-cyan-600  font-semibold text-2xl" id="Next">Next</button>
-                                        }
-                        </div>
-
                 </div>
-        )
+        </div>
+)
 }
 
 export default DetailElement

@@ -234,78 +234,80 @@ function OrderCard({
 
 
 	return (
-		<div id={order?._id}>
-			<div className='p-2 flex flex-col bg-gray-200  m-6 border-3 shadow-md border-gray-300 rounded-md justify-between w-[90vw] text-3xl  hover:border-cyan-400 '>
-				<div className=' mb-4 mt-2 pb-1 flex flex-row justify-around border-2 border-transparent border-b-black '>
-					<div className='text-[30px] flex-1 font-bold  '>Order No. : {order?._id}</div>
-					<span className='text-[30px] flex-1 font-semibold  text-right'>
-						{order?.ordered}
-					</span>
+	<div id={order?._id} className="w-full">
+		<div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-md transition-all duration-300 hover:shadow-lg">
+
+			{/* ================= ORDER HEADER ================= */}
+			<div className="flex flex-col gap-1 border-b border-amber-200 bg-[#FCF5EA] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4">
+				<div className="min-w-0 text-sm font-bold text-stone-800 sm:text-base">
+					Order No. : <span className="break-all font-semibold text-amber-700">{order?._id}</span>
+				</div>
+				<span className="text-xs font-semibold text-stone-600 sm:text-right sm:text-sm">
+					{order?.ordered}
+				</span>
+			</div>
+
+			{/* ================= ORDER DETAILS ================= */}
+			<article className="flex w-full flex-col gap-4 p-4 sm:p-6 md:flex-row md:gap-6" id="order._id">
+
+				{/* Image */}
+				<div className="w-full shrink-0 overflow-hidden rounded-xl bg-[#FCF5EA] md:w-48 lg:w-56">
+					<img
+						src={image.E3}
+						alt=""
+						className="h-48 w-full object-cover sm:h-56 md:h-full md:min-h-[10rem]"
+					/>
 				</div>
 
-				<article className="flex flex-row   w-full gap-2 rounded-md " id="order._id">
-					<div className=" flex-1 ">
-						<img src={image.E3} alt="" className="rounded-md" />
+				{/* Product Info */}
+				<div className="flex flex-1 flex-col justify-between gap-3">
+					<div className="font-serif text-lg font-bold text-stone-800 sm:text-xl lg:text-2xl">
+						{order?.orderdetail[0]?.name}  {order?.product_details?.length < 1 && <div> + {order?.product_details?.length} </div>}
 					</div>
-					<div className=" justify-between flex flex-col pl-[25px] flex-1">
-						<div className="text-3xl font-bold font-serif">{order?.orderdetail[0]?.name}  {order?.product_details?.length < 1 && <div> + {order?.product_details?.length} </div>}</div>
 
-						<div className="flex flex-col justify-evenly  h-full">
-
-							<div className="text-2xl">Status :<span className="text-3xl  font-bold "> Delivered</span> </div>
-							<div className="text-2xl">Delivery Date : 20 Dec 2025 </div>
-							<div className="text-2xl">quantity :<span className="font-semibold ">{order?.orderdetail[0]?.quantity}</span> </div>
-
-
-
+					<div className="flex flex-col gap-2 text-sm text-stone-600 sm:text-base">
+						<div className="flex items-center gap-2">
+							<span>Status :</span>
+							<span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700 sm:text-sm">Delivered</span>
 						</div>
-
-
+						<div>Delivery Date : <span className="font-semibold text-stone-800">20 Dec 2025</span></div>
+						<div>Quantity : <span className="font-semibold text-stone-800">{order?.orderdetail[0]?.quantity}</span></div>
 					</div>
+				</div>
 
-					<div className='px-[15px]    flex flex-col  flex-1 justify-around '>
-						<div className="text-3xl font-bold font-sans pb-[12px]"> Shipping Info</div>
-						<div className="text-2xl   font-semibold">{order.shippingdetail?.name}</div>
-						<div className="text-2xl  font-semibold ">mob no. {order.shippingdetail?.phoneNo}</div>
-						<div className="text-2xl  font-semibold">{order.shippingdetail?.address}</div>
-						<div className="text-2xl  font-semibold ">{order.shippingdetail?.state}</div>
-						<div className="text-2xl  font-semibold ">{order.shippingdetail?.zip}</div>
-						<Link
-							to={`/app/invoice/${order._id}`}
-							className="bg-red-200 p-3 transition ease-in-out font-semibold text-gray-500 shadow-gray-500 rounded-lg border-2 border-cyan-200 hover:bg-red-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-red-400 text-center "
-							id="deleteCart">
-							Detail
-						</Link>
-					</div>
+				{/* Shipping Info */}
+				<div className="flex flex-1 flex-col gap-1 rounded-xl border border-amber-100 bg-[#FCF5EA]/60 p-4">
+					<div className="mb-1 text-sm font-bold uppercase tracking-wide text-amber-700 sm:text-base">Shipping Info</div>
+					<div className="text-sm font-semibold text-stone-900 sm:text-base">{order.shippingdetail?.name}</div>
+					<div className="text-sm text-stone-700 sm:text-base">mob no. {order.shippingdetail?.phoneNo}</div>
+					<div className="text-sm text-stone-700 sm:text-base">{order.shippingdetail?.address}</div>
+					<div className="text-sm text-stone-700 sm:text-base">{order.shippingdetail?.state}</div>
+					<div className="text-sm text-stone-700 sm:text-base">{order.shippingdetail?.zip}</div>
+					<Link
+						to={`/app/invoice/${order._id}`}
+						className="mt-3 block rounded-xl bg-amber-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95 sm:text-base"
+						id="deleteCart">
+						Detail
+					</Link>
+				</div>
+			</article>
 
-					{/* <div className="flex flex-col text-2xl px-4 py-2 items-center justify-between h-full  font-bold">
-						<div className="text-2xl">quantity :<span className="text-3xl  font-bold "> 1</span> </div>
-							<div className="text-2xl">price :<span className="text-3xl  font-bold "> 999</span> </div>
-							<div className="text-2xl">total :<span className="text-3xl  font-bold "> 999</span> </div>
-						<button className="bg-red-200 p-3 transition ease-in-out text-gray-500 shadow-gray-500 rounded-lg border-2 border-cyan-200 hover:bg-red-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-red-400 " id="deleteCart">Detail </button>
-					</div> */}
+			{/* ================= RATING / REVIEW ================= */}
+			<div className="flex w-full flex-col px-4 pb-4 sm:px-6 sm:pb-6">
 
-				</article>
-				{/* <div>{order?.orderdetail?.length}</div>
-				{order?.orderdetail.length == 1 &&
-					<div className="flex flex-col; text-2xl px-4 py-2 items-center justify-between h-full  font-bold">
-						<div>{order?.orderdetail?.length}</div>
-						<div className="text-3xl p-2">Rating :<input type="number" className="font-bold w-[100px] p-1 pl-2 text-2xl border-2 rounded-md"  id='Rating'/> </div>
-						<div className="text-3xl">Review :<input type="text" className="font-bold w-[150px] p-1 pl-2 text-2xl border-2 rounded-md"  id='Review' /> </div>
-						<button className="bg-green-200 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-green-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-green-400 " id="deleteCart">submit </button>
-					</div>
-				} */}
-				<div className='w-[100%] flex flex-col justify-center '>
-					{order?.orderdetail.some(e => e?.review == false) &&
-						(rating ?
+				{/* ---------- New Rating ---------- */}
+				{order?.orderdetail.some(e => e?.review == false) &&
+					(rating ?
 
-							<div className='flex flex-row m-4  justify-center items-center w-[95%]'>
+						<div className="mt-2 flex flex-col gap-3 rounded-xl border border-amber-200 bg-[#FCF5EA]/60 p-4 lg:flex-row lg:items-end">
+							<div className="flex-1">
+								<span className="mb-1.5 block text-sm font-medium text-stone-700">Product</span>
 								<select
 									value={productid}
 									onChange={(e) => {
 										setProductid(e.target.value);
 									}}
-									className="flex-1 text-2xl px-4 py-2 items-center justify-between h-full  font-bold border-2 rounded-lg">
+									className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 sm:text-base">
 
 									<option value="">Select Product</option>
 									{order?.orderdetail.map((ittr, index) => {
@@ -317,17 +319,53 @@ function OrderCard({
 									})}
 
 								</select>
-								<div className="text-3xl p-2 flex-1">Rating :<input type="number" placeholder="1-5" className="font-bold w-[100px] p-1 pl-2 text-2xl border-2 rounded-md" value={handleRating} onChange={e => setHandleRating(e.target.value)} id='Rating' /> </div>
-								<div className="text-3xl  flex-2">Review :<textarea placeholder="write your review here..." className="font-bold  p-1 pl-2 text-2xl border-2 rounded-md min-h-[45px]" value={handleReview} onChange={e => setHandleReview(e.target.value)} id="Review"></textarea> </div>
-								<button className="bg-green-200 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-green-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-green-400 font-semibold" id="deleteCart" onClick={userfeedback}>submit </button>
 							</div>
-							:
-							<button className="w-[95%] bg-green-200  m-4 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-green-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-green-400 font-semibold" onClick={() => { setRating(!rating) }}>rating </button>
-						)
-					}
-					{order?.orderdetail.some(e => e?.review == true) &&
-						(edit ?
-							<div className='flex flex-row m-4  justify-center items-center w-[95%]'>
+
+							<label className="block lg:w-28">
+								<span className="mb-1.5 block text-sm font-medium text-stone-700">Rating</span>
+								<input
+									type="number"
+									placeholder="1-5"
+									className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 sm:text-base"
+									value={handleRating}
+									onChange={e => setHandleRating(e.target.value)}
+									id='Rating'
+								/>
+							</label>
+
+							<label className="block flex-1 lg:flex-[2]">
+								<span className="mb-1.5 block text-sm font-medium text-stone-700">Review</span>
+								<textarea
+									placeholder="write your review here..."
+									className="min-h-[45px] w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-800 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 sm:text-base"
+									value={handleReview}
+									onChange={e => setHandleReview(e.target.value)}
+									id="Review"
+								></textarea>
+							</label>
+
+							<button
+								className="w-full rounded-xl bg-amber-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95 sm:text-base lg:w-auto"
+								id="deleteCart"
+								onClick={userfeedback}>
+								Submit
+							</button>
+						</div>
+						:
+						<button
+							className="mt-2 w-full rounded-xl border-2 border-amber-600 px-4 py-3 text-sm font-semibold text-amber-700 transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95 sm:text-base"
+							onClick={() => { setRating(!rating) }}>
+							Rate this product
+						</button>
+					)
+				}
+
+				{/* ---------- Edit Rating ---------- */}
+				{order?.orderdetail.some(e => e?.review == true) &&
+					(edit ?
+						<div className="mt-2 flex flex-col gap-3 rounded-xl border border-amber-200 bg-[#FCF5EA]/60 p-4 lg:flex-row lg:items-end">
+							<div className="flex-1">
+								<span className="mb-1.5 block text-sm font-medium text-stone-700">Product</span>
 								<select
 									value={editProductid}
 									onChange={(e) => {
@@ -336,7 +374,7 @@ function OrderCard({
 										setEditRating(data.rating)
 										setEditReview(data.review)
 									}}
-									className="flex-1 text-2xl px-4 py-2 items-center justify-between h-full  font-bold border-2 rounded-lg">
+									className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 sm:text-base">
 
 									<option value="">Select Product</option>
 									{order?.orderdetail.map((ittr, index) => {
@@ -348,20 +386,55 @@ function OrderCard({
 									})}
 
 								</select>
-								<div className="text-3xl p-2 flex-1">Rating :<input type="number" placeholder="1-5" className="font-bold w-[100px] p-1 pl-2 text-2xl border-2 rounded-md" value={editRating} onChange={e => setEditRating(e.target.value)} /> </div>
-								<div className="text-3xl  flex-2">Review :<textarea placeholder="write your review here..." className="font-bold  p-1 pl-2 text-2xl border-2 rounded-md min-h-[45px]" value={editReview} onChange={e => setEditReview(e.target.value)}></textarea> </div>
-								<button className="bg-green-200 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-green-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-green-400 font-semibold" onClick={editFeedback}>Edit </button>
-								<button className="bg-red-200 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-red-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-red-400 mx-3 font-semibold " onClick={deletefeedback}>Delete </button>
-								{/* <button className="bg-red-200 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-red-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-red-400 mx-3 font-semibold" >Delete </button> */}
 							</div>
-							:
-							<button className="w-[95%] bg-green-200  m-4 p-3 transition ease-in-out text-gray-600 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-green-300 hover:text-black hover:border-cyan-500 active:text-white active:bg-green-400 font-semibold" onClick={(e) => { userReviews(e), setEdit(!editReview) }} id={order?._id}  >Edit </button>
-						)
-					}
-				</div>
+
+							<label className="block lg:w-28">
+								<span className="mb-1.5 block text-sm font-medium text-stone-700">Rating</span>
+								<input
+									type="number"
+									placeholder="1-5"
+									className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 sm:text-base"
+									value={editRating}
+									onChange={e => setEditRating(e.target.value)}
+								/>
+							</label>
+
+							<label className="block flex-1 lg:flex-[2]">
+								<span className="mb-1.5 block text-sm font-medium text-stone-700">Review</span>
+								<textarea
+									placeholder="write your review here..."
+									className="min-h-[45px] w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-800 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 sm:text-base"
+									value={editReview}
+									onChange={e => setEditReview(e.target.value)}
+								></textarea>
+							</label>
+
+							<div className="flex gap-3">
+								<button
+									className="flex-1 rounded-xl bg-amber-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95 sm:text-base lg:flex-none"
+									onClick={editFeedback}>
+									Edit
+								</button>
+								<button
+									className="flex-1 rounded-xl border-2 border-red-300 bg-red-50 px-6 py-2.5 text-sm font-semibold text-red-700 transition-all duration-200 hover:bg-red-500 hover:text-white active:scale-95 sm:text-base lg:flex-none"
+									onClick={deletefeedback}>
+									Delete
+								</button>
+							</div>
+						</div>
+						:
+						<button
+							className="mt-2 w-full rounded-xl border-2 border-amber-600 px-4 py-3 text-sm font-semibold text-amber-700 transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95 sm:text-base"
+							onClick={(e) => { userReviews(e), setEdit(!editReview) }}
+							id={order?._id}>
+							Edit your review
+						</button>
+					)
+				}
 			</div>
 		</div>
-	);
+	</div>
+);
 };
 
 

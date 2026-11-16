@@ -27,32 +27,48 @@ function Report() {
 
 
         return (
-                <>
-                        <div className=" flex flex-col  items-center ml-[15vw] w-[85vw] h-[100vh] p-[50px]   bg-gray-200 pt-[70px]">
+        <div className="w-full p-4 sm:p-6 lg:p-8">
+                <div className="mx-auto max-w-7xl">
 
-                                <div className="flex flex-col text-center  justify-center border-2 w-[75vw] text-xl">
-                                        <div className="flex flex-row text-2xl font-bold font-serif ">
-                                                 <div className="flex-1 border-2 p-2 ">S. no.</div>
-                                                <div className="flex-2 border-2 p-2 ">Name</div>
-                                                <div className="flex-2 border-2 p-2 ">Address</div>
-                                                <div className="flex-2 border-2 p-2 ">Date</div>
-                                        </div> 
+                        {/* ================= PAGE TITLE ================= */}
+                        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                        <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">Orders Report</h1>
+                                        <p className="mt-1 text-sm text-slate-500 sm:text-base">
+                                                Latest orders placed by your customers.
+                                        </p>
+                                </div>
+                                <span className="w-fit rounded-full bg-sky-100 px-4 py-1.5 text-sm font-semibold text-sky-700">
+                                        {datas.length} {datas.length === 1 ? "order" : "orders"}
+                                </span>
+                        </div>
 
-                                        {/* {datas.map((ittr, index)=>(
-                                                <HomeElement ittr={ittr} index={index} setDatas={setDatas} count={count == datas.length ? index + 1 : (count - datas.length) + index + 1}/>
-                                        ))} */}
+                        {/* ================= REPORT TABLE ================= */}
+                        <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-lg">
 
-                                        {datas.length >= 1 && datas.map((ittr, index)=>(
-                                                <ReportElement ittr={ittr} index={index} count={count == datas.length ? index + 1 : (count - datas.length) + index + 1}/>
-                                        ))}
-                                        
+                                {/* Header row (sirf desktop par) */}
+                                <div className="hidden grid-cols-[4rem_1.5fr_3fr_1.5fr] gap-4 bg-sky-500 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white md:grid">
+                                        <div>S. no.</div>
+                                        <div>Name</div>
+                                        <div>Address</div>
+                                        <div>Date</div>
                                 </div>
 
-
+                                {/* Rows */}
+                                <div className="divide-y divide-sky-100">
+                                        {datas.length >= 1 && datas.map((ittr, index) => (
+                                                <ReportElement
+                                                        key={ittr?._id || index}
+                                                        ittr={ittr}
+                                                        index={index}
+                                                        count={count == datas.length ? index + 1 : (count - datas.length) + index + 1}
+                                                />
+                                        ))}
+                                </div>
                         </div>
-                        
-                </>
-        )
+                </div>
+        </div>
+)
 }
 
 export default Report

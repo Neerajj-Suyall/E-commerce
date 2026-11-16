@@ -1,8 +1,14 @@
-import mongoose from "mongoose"
+import mongoose , { Types } from "mongoose"
+import dotenv from "dotenv";
+dotenv.config();
+
 
 try {
-        await mongoose.connect("mongodb://127.0.0.1/ecommerce")
+        await mongoose.connect(process.env.MONGO_URI);
+        //    console.log("MongoDB Atlas user Connected Successfully");
 } catch (error) {
+        console.log("MongoDB Connection Error:", error.message);
+
         console.log(error);
         process.exit()
 }

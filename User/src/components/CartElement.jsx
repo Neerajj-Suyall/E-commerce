@@ -15,67 +15,126 @@ function CartElement({
 
 
 
-        return (
-                <>
-                        {(ittr?.product_details[0]?.name != null) &&
-                                <>
+       return (
+        <>
+                {(ittr?.product_details[0]?.name != null) &&
+                        <article
+                                className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-white p-3 shadow-md transition-all duration-300 hover:shadow-lg sm:flex-row sm:p-4"
+                                id={ittr?.product_details[0]?._id}
+                                key={ittr?.product_details[0]?._id}
+                        >
 
-                                        <article className="flex flex-row m-6  bg-gray-100 border-2 border-gray-300 rounded-md justify-between p-[12px] w-[60vw] h-[250px]" id={ittr?.product_details[0]?._id} key={ittr?.product_details[0]?._id}  >
+                                {/* Image */}
+                                <div className="w-full shrink-0 overflow-hidden rounded-xl bg-[#FCF5EA] sm:w-40 md:w-48">
+                                        <img
+                                                src={image.E3}
+                                                alt={ittr?.product_details[0]?.name}
+                                                className="h-48 w-full object-cover sm:h-full sm:min-h-[10rem]"
+                                        />
+                                </div>
 
-                                                <div className="flex-2">
-                                                        <img src={image.E3} alt="" className="rounded-md h-full" />
+                                {/* Details */}
+                                <div className="flex flex-1 flex-col justify-between gap-3">
+                                        <div>
+                                                <h3 className="font-serif text-lg font-bold text-stone-800 sm:text-xl lg:text-2xl">
+                                                        {ittr?.product_details[0]?.name}
+                                                </h3>
+
+                                                <div className="mt-2 flex flex-wrap items-center gap-2">
+                                                        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700 sm:text-sm">
+                                                                Save Rs. {Math.round((ittr?.product_details[0].price / 100) * (ittr?.product_details[0]?.discount))}
+                                                        </span>
+
+                                                        {(ittr?.product_details[0]?.stock >= 1) &&
+                                                                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 sm:text-sm">
+                                                                        Stock {ittr?.product_details[0]?.stock}
+                                                                </span>
+                                                        }
+                                                        {(ittr?.product_details[0]?.stock < 1) &&
+                                                                <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700 sm:text-sm">
+                                                                        Out of stock
+                                                                </span>
+                                                        }
+
+                                                        <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium capitalize text-stone-600 sm:text-sm">
+                                                                {ittr?.product_details[0]?.category}
+                                                        </span>
                                                 </div>
-                                                {/* <input type="checkbox" id={index} className="h-10 w-10"/> */}
-                                                <div className=" w-[50%]  justify-between flex flex-col pl-[25px] flex-3">
-                                                        <div className="text-3xl font-bold font-serif">{ittr?.product_details[0]?.name}</div>
+                                        </div>
 
-                                                        <div className="flex flex-col justify-evenly  h-full">
+                                        {/* Quantity */}
+                                        <div className="flex items-center gap-3">
+                                                <button
+                                                        className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-stone-300 bg-[#FCF5EA] text-xl font-bold text-stone-700 transition-all duration-200 hover:border-amber-500 hover:bg-amber-100 active:scale-95 active:bg-red-400 active:text-white"
+                                                        id="minusValue"
+                                                >
+                                                        -
+                                                </button>
+                                                <span className="min-w-[2rem] text-center text-xl font-bold text-stone-800">
+                                                        {ittr?.cartData?.quantity}
+                                                </span>
+                                                <button
+                                                        className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-stone-300 bg-[#FCF5EA] text-xl font-bold text-stone-700 transition-all duration-200 hover:border-amber-500 hover:bg-amber-100 active:scale-95 active:bg-green-500 active:text-white"
+                                                        id="addValue"
+                                                >
+                                                        +
+                                                </button>
+                                        </div>
+                                </div>
 
-                                                                <div className="text-2xl">Save Rs. <span className="text-2xl  font-bold">{Math.round((ittr?.product_details[0].price / 100) * (ittr?.product_details[0]?.discount))}</span> </div>
-                                                                {(ittr?.product_details[0]?.stock >= 1) && <div className="text-2xl">Stock <span className="text-2xl  font-bold">{ittr?.product_details[0]?.stock}</span></div>}
-                                                                {(ittr?.product_details[0]?.stock < 1) && <div className="text-2xl">Out of stock</div>}
-                                                                <div className="text-2xl text-blue-500 font-sans">{ittr?.product_details[0]?.category}</div>
-                                                        </div>
+                                {/* Right Side: Price, Delete, Select */}
+                                <div className="flex flex-row items-center justify-between gap-3 border-t border-stone-100 pt-3 sm:flex-col sm:items-end sm:justify-between sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
 
-                                                        <div className="flex items-center gap-4 rounded-lg text-2xl  font-bold" >
-                                                                <button className="px-5 py-2 transition ease-in-out bg-gray-200 hover:bg-gray-300 hover:border-cyan-500 rounded-lg  border-2 border-gray-400 active:text-white active:bg-red-400 " id="minusValue">-</button>
-                                                                <span className="px-4 text-3xl ">{ittr?.cartData?.quantity}</span>
-                                                                <button className="px-4 py-2 transition ease-in-out  bg-gray-200 hover:bg-gray-300 hover:border-cyan-500 rounded-lg border-2 border-gray-400 active:text-white active:bg-green-400 " id="addValue">+</button>
-                                                        </div>
+                                        <div className="text-left sm:text-right">
+                                                <p className="text-xl font-bold text-amber-700 sm:text-2xl">
+                                                        Rs. {Math.floor((ittr?.product_details[0]?.price / 100) * (100 - ittr?.product_details[0]?.discount))}
+                                                </p>
+                                                <p className="text-sm text-stone-400 line-through">
+                                                        {ittr?.product_details[0]?.price}
+                                                </p>
+                                        </div>
 
+                                        <div className="flex items-center gap-3 sm:flex-col sm:items-end">
+                                                <img
+                                                        src={image.Delete}
+                                                        alt="Delete"
+                                                        className="h-10 w-10 cursor-pointer rounded-lg border-2 border-stone-300 bg-white p-2 transition-all duration-200 hover:border-red-400 hover:bg-red-100 active:scale-95 active:bg-red-300"
+                                                        id="deleteCart"
+                                                />
+                                                <div className="flex items-center gap-2">
+                                                        <span className="text-sm font-medium text-stone-600">Select</span>
+                                                        <input
+                                                                type="checkbox"
+                                                                id="statusButton"
+                                                                className="h-6 w-6 cursor-pointer accent-amber-600"
+                                                                checked={cartRedux.some((val) => val?.productid === ittr?.product_details[0]?._id && val?.status)}
+                                                                readOnly
+                                                        />
                                                 </div>
+                                        </div>
+                                </div>
+                        </article>
+                }
 
-
-
-
-                                                {/* right Side */}        {/* right Side */}        {/* right Side */}        {/* right Side */}        {/* right Side */}
-                                                <div className="flex flex-col text-2xl   px-4 py-2 items-center justify-between p-[100%] font-bold flex-1 ">
-                                                        <div className="text-3xl flex-1 ">Rs. {Math.floor((ittr?.product_details[0]?.price / 100) * (100 - ittr?.product_details[0]?.discount))}
-                                                                <span className="text-2xl text-gray-600 line-through  ml-2">{ittr?.product_details[0]?.price}</span>
-                                                        </div>
-                                                        <img src={image.Delete} className="h-[20%] bg-white p-3 transition ease-in-out text-gray-500 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-red-200 hover:text-black hover:border-cyan-500 active:text-white active:bg-red-300 " id="deleteCart" />
-                                                        <input type="checkbox" id="statusButton" className=" flex-1 h-10 w-10  " checked={cartRedux.some((val) => val?.productid === ittr?.product_details[0]?._id && val?.status)} />
-
-
-                                                </div>
-
-
-
-                                        </article>
-                                </>
-                        }
-                        {(ittr?.product_details?.length == 0) &&
-                                <>
-                                        <article className="flex flex-row m-6  bg-red-100 border-2 border-gray-300 rounded-md justify-between p-[12px] w-[60vw] " id={ittr?.product_details[0]?._id} key={ittr?.product_details[0]?._id} >
-                                                <div className="text-3xl font-bold font-serif"> Product will be deleted</div>
-                                                <img src={image.Delete} className=" bg-white p-3 transition ease-in-out text-gray-500 shadow-gray-500 rounded-lg border-2 border-gray-400 hover:bg-red-200 hover:text-black hover:border-cyan-500 active:text-white active:bg-red-300 h-[50px]" id="deleteCart" />
-
-                                        </article>
-                                </>}
-
-
-                </>
-        )
+                {(ittr?.product_details?.length == 0) &&
+                        <article
+                                className="flex items-center justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 p-4 shadow-md"
+                                id={ittr?.product_details[0]?._id}
+                                key={ittr?.product_details[0]?._id}
+                        >
+                                <div className="font-serif text-lg font-bold text-red-700 sm:text-xl">
+                                        Product will be deleted
+                                </div>
+                                <img
+                                        src={image.Delete}
+                                        alt="Delete"
+                                        className="h-10 w-10 shrink-0 cursor-pointer rounded-lg border-2 border-stone-300 bg-white p-2 transition-all duration-200 hover:border-red-400 hover:bg-red-100 active:scale-95 active:bg-red-300"
+                                        id="deleteCart"
+                                />
+                        </article>
+                }
+        </>
+)
 }
 
 export default CartElement

@@ -16,6 +16,7 @@ function ProductElement({
         const [category, setcategory] = useState(ittr.category);
         const [description, setDescription] = useState(ittr.description);
         const [pressButton, setPressButton] = useState("");
+        const cellInput = "w-full rounded-lg border border-slate-300 bg-sky-50/60 px-3 py-1.5 text-sm text-slate-800 outline-none transition-all duration-200 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-200";
         // const [editValue, setEditValue] = useState({});
 
         const editUpdate = (e)=>{
@@ -79,26 +80,81 @@ function ProductElement({
                   return    
         }
 
-        return (
-                // <>
-                        <div className="flex flex-row uppercase  justify-center "  key={ittr._id} >
-                                <div className="w-[140px] border-2 p-2">{count}</div>
-                                <div className="w-[210px] border-2 p-2">{editButton ?  <input type="text" className="w-full border-2 rounded-md p-1" placeholder="Product Name..." onChange={e=> setName(e.target.value)} value={name}/>: ittr.name}</div>
-                                <div className="w-[140px] border-2 p-2">{editButton ?  <input type="text" className="w-full border-2 rounded-md p-1" placeholder="Price..." onChange={e=> setPrice(e.target.value)} value={price}/>: ittr.price}</div>
-                                <div className="w-[140px] border-2 p-2">{editButton ?  <input type="text" className="w-full border-2 rounded-md p-1" placeholder="Discount in %"  onChange={e=> setDiscount(e.target.value)} value={discount}/>: ittr.discount}</div>
-                                <div className="w-[140px] border-2 p-2">{editButton ?  <input type="text" className="w-full border-2 rounded-md p-1" placeholder="Stock..."  onChange={e=> setStock(e.target.value)} value={stock}/>: ittr.stock}</div>
-                                <div className="w-[200px] border-2 p-2">{editButton ?  <input type="text" className="w-full border-2 rounded-md p-1" placeholder="Stock..."  onChange={e=> setStock(e.target.value)} value={category}/>: ittr.category}</div>
-                                <div className="w-[280px] border-2 p-2 overflow-clip">{editButton ?  <input type="text" className="w-full border-2 rounded-md p-1" placeholder="Description..."  onChange={e=> setDescription(e.target.value)} value={description}/>: ittr.description}</div>
-                                <div className="w-[140px] border-2 p-2 flex flex-col justify-evenly items-center ">
-                                        <button className=" bg-green-400 p-1 px-4 border-2 border-gray-500 rounded-md text-white hover:bg-green-500 hover:border-cyan-400 active:text-black transition-all font-semibold " onClick={editUpdate} id={ittr._id}>{editButton ?  "Update": "Edit"}</button>
-                                        <button className=" bg-red-400 p-1  px-4 border-2 border-gray-500 rounded-md text-white hover:bg-red-500 hover:border-cyan-400 active:text-black transition-all font-semibold"  onClick={deleteCancel}>{editButton ?  "Cancel": "Delete"}</button>
-                                </div>
-                        </div>
+       return (
+        <div
+                className="grid grid-cols-2 gap-3 px-4 py-4 transition-colors duration-200 hover:bg-sky-50 xl:grid-cols-[3rem_1.5fr_5rem_4.5rem_4.5rem_1fr_2fr_7rem] xl:items-center xl:gap-4 xl:px-6"
+                key={ittr._id}
+        >
 
+                {/* S.no */}
+                <div className="col-span-2 xl:col-span-1">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">
+                                {count}
+                        </span>
+                </div>
 
+                {/* Name */}
+                <div className="col-span-2 xl:col-span-1">
+                        <span className="mb-1 block text-xs font-semibold uppercase text-slate-400 xl:hidden">Name</span>
+                        {editButton
+                                ? <input type="text" className={cellInput} placeholder="Product Name..." onChange={e => setName(e.target.value)} value={name} />
+                                : <span className="break-words font-semibold capitalize text-slate-800">{ittr.name}</span>}
+                </div>
 
-                // </>
-        );
+                {/* Price */}
+                <div>
+                        <span className="mb-1 block text-xs font-semibold uppercase text-slate-400 xl:hidden">Price</span>
+                        {editButton
+                                ? <input type="text" className={cellInput} placeholder="Price..." onChange={e => setPrice(e.target.value)} value={price} />
+                                : <span className="font-semibold text-slate-800">₹{ittr.price}</span>}
+                </div>
+
+                {/* Discount */}
+                <div>
+                        <span className="mb-1 block text-xs font-semibold uppercase text-slate-400 xl:hidden">Off (%)</span>
+                        {editButton
+                                ? <input type="text" className={cellInput} placeholder="Discount in %" onChange={e => setDiscount(e.target.value)} value={discount} />
+                                : <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-bold text-green-700">{ittr.discount}%</span>}
+                </div>
+
+                {/* Stock */}
+                <div>
+                        <span className="mb-1 block text-xs font-semibold uppercase text-slate-400 xl:hidden">Stock</span>
+                        {editButton
+                                ? <input type="text" className={cellInput} placeholder="Stock..." onChange={e => setStock(e.target.value)} value={stock} />
+                                : <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${Number(ittr.stock) <= 5 ? "bg-red-100 text-red-700" : "bg-sky-100 text-sky-700"}`}>{ittr.stock}</span>}
+                </div>
+
+                {/* Category */}
+                <div>
+                        <span className="mb-1 block text-xs font-semibold uppercase text-slate-400 xl:hidden">Category</span>
+                        {editButton
+                                ? <input type="text" className={cellInput} placeholder="Category..." onChange={e => setStock(e.target.value)} value={category} />
+                                : <span className="break-words text-sm capitalize text-slate-600">{ittr.category}</span>}
+                </div>
+
+                {/* Description */}
+                <div className="col-span-2 xl:col-span-1">
+                        <span className="mb-1 block text-xs font-semibold uppercase text-slate-400 xl:hidden">Description</span>
+                        {editButton
+                                ? <input type="text" className={cellInput} placeholder="Description..." onChange={e => setDescription(e.target.value)} value={description} />
+                                : <span className="break-words text-sm text-slate-600 xl:line-clamp-2">{ittr.description}</span>}
+                </div>
+
+                {/* Actions */}
+                <div className="col-span-2 flex gap-2 xl:col-span-1 xl:flex-col">
+                        <button
+                                className={`flex-1 rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition-all duration-200 active:scale-95 ${editButton ? "bg-green-500 text-white hover:bg-green-600" : "border-2 border-sky-500 bg-white text-sky-600 hover:bg-sky-500 hover:text-white"}`}
+                                onClick={editUpdate}
+                                id={ittr._id}
+                        >{editButton ? "Update" : "Edit"}</button>
+                        <button
+                                className={`flex-1 rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${editButton ? "border-2 border-slate-300 bg-white text-slate-600 hover:bg-slate-100" : "border-2 border-red-200 bg-red-50 text-red-600 hover:bg-red-500 hover:text-white"}`}
+                                onClick={deleteCancel}
+                        >{editButton ? "Cancel" : "Delete"}</button>
+                </div>
+        </div>
+);
 };
 
 export default ProductElement 

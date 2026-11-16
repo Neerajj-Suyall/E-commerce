@@ -113,18 +113,42 @@ function Offers() {
     }
 
 
-    return (
-        <>
-            <div className='home_main' onClick={HomeClick}>
-                {
-                    (datas?.length >= 1) &&
-                    datas.map((ittr, index) => (
-                        <Card ittr={ittr} imgsrc={ittr.category[0] + (Math.floor(Math.random() * 10) + 1)} cart={findCart(ittr._id)} />
-                    ))
-                }
+   return (
+    <div
+        className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8"
+        onClick={HomeClick}
+    >
+        <div className="mx-auto max-w-7xl">
+
+            {/* ================= PAGE TITLE ================= */}
+            <div className="mb-6 flex flex-col gap-1 sm:mb-8">
+                <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-xl sm:h-12 sm:w-12 sm:text-2xl">
+                        🏷️
+                    </span>
+                    <h1 className="text-2xl font-bold text-stone-800 sm:text-3xl">Special Offers</h1>
+                </div>
+                <p className="text-sm text-stone-500 sm:text-base">
+                    Grab the best deals before they are gone
+                </p>
             </div>
-        </>
-    )
+
+            {/* ================= OFFERS GRID ================= */}
+            {(datas?.length >= 1) &&
+                <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                    {datas.map((ittr, index) => (
+                        <Card
+                            key={ittr?._id || index}
+                            ittr={ittr}
+                            imgsrc={ittr.category[0] + (Math.floor(Math.random() * 10) + 1)}
+                            cart={findCart(ittr._id)}
+                        />
+                    ))}
+                </div>
+            }
+        </div>
+    </div>
+)
 }
 
 export default Offers

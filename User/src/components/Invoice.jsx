@@ -24,93 +24,108 @@ function Invoice() {
                 },[])
         
     return (
-        <>
-                 {/* {(detail.length >=1) &&   */}
-                <div className="  home_main bg-black">
-                        <div className='p-6 flex flex-col bg-gray-200  m-6 border-3 shadow-md border-gray-300 rounded-md justify-between w-[90vw] text-3xl  hover:border-cyan-400 '>
-                                <div className="flex flex-row justify-evenly">
-                                         <div className="flex-2"><img src={image.Logo} alt="logo" className=" h-[50px]" /></div>
-                                        <div className="flex-1 text-right font-extrabold "> Invoice</div>
+        <div className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8">
+                <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-lg">
+
+                        {/* ================= HEADER ================= */}
+                        <div className="flex items-center justify-between gap-4 border-b border-amber-200 bg-[#FCF5EA] px-4 py-5 sm:px-8 sm:py-6">
+                                <img src={image.Logo} alt="logo" className="h-9 w-auto sm:h-12" />
+                                <div className="text-right">
+                                        <h1 className="text-2xl font-extrabold uppercase tracking-wide text-amber-700 sm:text-4xl">Invoice</h1>
+                                        <p className="mt-1 text-xs text-stone-500 sm:text-sm">
+                                                Invoice date: <span className="font-semibold text-stone-700">dec</span>
+                                        </p>
                                 </div>
-                                <div>
-                                         <div className="flex-2 flex flex-col p-8">
-                                                <div className="flex-1 font-bold ">shipping Address</div>
-                                                <div className="flex-1 font-semibold">{detail.shippingdetail?.name}</div>
-                                                <div className="flex-1">mob no. {detail.shippingdetail?.name?.mobile}</div>
-                                                <div className="flex-1">{detail.shippingdetail?.address}</div>
-                                                <div className="flex-1">{detail.shippingdetail?.state}</div>
-                                                <div className="flex-1">{detail.shippingdetail?.city}{detail.shippingdetail?.zip}</div>
-                                                {/* <div className="flex-1">new : <span>yesnew</span></div> */}
-                                                {/* <div className="flex-1">invoice no : <span>{detail?._id}</span></div> */}
-                                                <div className="flex-1">invoice date : <span>dec</span></div>
-                                                {/* <div className="flex-1">Order no : <span>{detail?._id}</span></div> */}
-                        
-                                         </div>
+                        </div>
 
+                        <div className="p-4 sm:p-8">
+
+                                {/* ================= SHIPPING ADDRESS ================= */}
+                                <div className="rounded-xl border border-amber-100 bg-[#FCF5EA]/60 p-4 sm:p-5">
+                                        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-700 sm:text-base">
+                                                Shipping Address
+                                        </h2>
+                                        <div className="space-y-1 text-sm text-stone-700 sm:text-base">
+                                                <p className="text-base font-semibold text-stone-900 sm:text-lg">{detail.shippingdetail?.name}</p>
+                                                <p>Mob no. {detail.shippingdetail?.name?.mobile}</p>
+                                                <p>{detail.shippingdetail?.address}</p>
+                                                <p>{detail.shippingdetail?.state}</p>
+                                                <p>{detail.shippingdetail?.city} {detail.shippingdetail?.zip}</p>
+                                        </div>
                                 </div>
 
-                                <table className="border-2 text-center border-black border-b-4 " >
-                                        <tr>
-                                                <th className="flex-1 border-1">S no.</th>
-                                                <th className="flex-6 border-1">Description</th>
-                                                <th className="flex-2 border-1">Unit Price</th>
-                                                <th className="flex-2 border-1">Discount</th>
-                                                <th className="flex-2 border-1">Qty</th>
-                                                 {/* <td className="flex-2 border-1">Tax</td>   */}
-                                                <th className="flex-2 border-1"> Amount</th>  
+                                {/* ================= ITEMS TABLE ================= */}
+                                <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200">
+                                        <table className="w-full min-w-[560px] border-collapse text-left text-sm sm:text-base">
+                                                <thead>
+                                                        <tr className="bg-amber-600 text-white">
+                                                                <th className="px-3 py-3 text-center font-semibold">S no.</th>
+                                                                <th className="px-3 py-3 font-semibold">Description</th>
+                                                                <th className="px-3 py-3 text-right font-semibold">Unit Price</th>
+                                                                <th className="px-3 py-3 text-right font-semibold">Discount</th>
+                                                                <th className="px-3 py-3 text-center font-semibold">Qty</th>
+                                                                <th className="px-3 py-3 text-right font-semibold">Amount</th>
+                                                        </tr>
+                                                </thead>
 
-                                        </tr>
-
-                                                {
-                                                        detail?.orderdetail?.map((ittr, index)=> (
-                                                                <tr  className="border-1">
-                                                                        <td className="border-1">{index+1}</td>
-                                                                        <td  className="border-1">{ittr?.name}</td>
-                                                                        <td  className="border-1">{ittr?.price}</td>
-                                                                        <td  className="border-1">{ittr?.discount}%</td> 
-                                                                        <td  className="border-1">{ittr?.quantity}</td>
-                                                                        {/* <td  className="border-1">15%</td>  */}
-                                                                        {/* <td  className="border-1">{(Math.floor((ittr?.price/100)*(100-ittr?.discount)) *(ittr?.quantity))+(Math.floor((ittr?.price/100)*(15)))}</td>  */}
-                                                                        <td  className="border-1">{(Math.floor((ittr?.price/100)*(100-ittr?.discount)) *(ittr?.quantity))}</td> 
-                                                                </tr> 
-                                                ))}
-
-                                                 <tr  className="border-1 ">
-                                                         <td className=" text-center text-4xl font-bold " colSpan={5}>Total Amount</td>
-                                                        <td  className="border-1 text-4xl font-semibold">
+                                                <tbody>
                                                         {
-                                                                detail?.orderdetail?.reduce((acc, cur)=> {
-                                                                         return  acc + (Math.floor((cur?.price/100)*(100-cur?.discount)) *(cur?.quantity))
-                                                                        
-                                                        },0)}
-                                                        </td> 
+                                                                detail?.orderdetail?.map((ittr, index) => (
+                                                                        <tr key={index} className="border-t border-stone-200 odd:bg-white even:bg-[#FCF5EA]/50">
+                                                                                <td className="px-3 py-3 text-center text-stone-500">{index + 1}</td>
+                                                                                <td className="px-3 py-3 font-medium text-stone-800">{ittr?.name}</td>
+                                                                                <td className="px-3 py-3 text-right text-stone-700">{ittr?.price}</td>
+                                                                                <td className="px-3 py-3 text-right font-medium text-green-600">{ittr?.discount}%</td>
+                                                                                <td className="px-3 py-3 text-center text-stone-700">{ittr?.quantity}</td>
+                                                                                <td className="px-3 py-3 text-right font-semibold text-stone-900">{(Math.floor((ittr?.price / 100) * (100 - ittr?.discount)) * (ittr?.quantity))}</td>
+                                                                        </tr>
+                                                                ))}
+                                                </tbody>
 
-                                                </tr>
+                                                <tfoot>
+                                                        <tr className="border-t-2 border-amber-300 bg-amber-50">
+                                                                <td className="px-3 py-4 text-right text-base font-bold text-stone-800 sm:text-lg" colSpan={5}>Total Amount</td>
+                                                                <td className="px-3 py-4 text-right text-lg font-bold text-amber-700 sm:text-2xl">
+                                                                        {
+                                                                                detail?.orderdetail?.reduce((acc, cur) => {
+                                                                                        return acc + (Math.floor((cur?.price / 100) * (100 - cur?.discount)) * (cur?.quantity))
 
-
-
-                                       
-                                </table>
-
-
-                                <div className="text-right my-4">
-                                       Authorize signature <br/>
-                                        Signature image</div>
-
-                                        <table className="border-1  text-center ">
-                                                <tr>
-                                                        {/* <td className="border-1 font-semibold">hello <span className="font-normal">world</span></td> */}
-                                                        <td className="border-1 font-semibold">Date & Time: <span className="font-normal">Dec 12:30</span></td>
-                                                        {/* <td className="border-1 font-semibold">Date & Time: <span className="font-normal">{detail.orderdetail?price}</span></td> */}
-                                                        <td className="border-1 font-semibold">Invoice Value: <span className="font-normal">{(Math.floor((detail?.orderdetail?.price/100)*(100-detail?.orderdetail?.discount)) *(detail?.orderdetail?.quantity))+(Math.floor((detail?.orderdetail?.price/100)*(25))) +(Math.floor((detail?.orderdetail?.price/100)*(15)))}</span></td>
-                                                        <td className="border-1 font-semibold">Payment: <span className="font-normal">COD</span></td>
-                                                </tr>
+                                                                                }, 0)}
+                                                                </td>
+                                                        </tr>
+                                                </tfoot>
                                         </table>
-		        </div>
-		</div>
-                {/* }  */}
-        </>
-    )
+                                </div>
+
+                                {/* ================= SIGNATURE ================= */}
+                                <div className="mt-8 flex justify-end">
+                                        <div className="w-full max-w-[14rem] text-center sm:text-right">
+                                                <div className="mb-2 flex h-16 items-center justify-center rounded-lg border-2 border-dashed border-stone-300 text-xs text-stone-400">
+                                                        Signature image
+                                                </div>
+                                                <p className="border-t border-stone-300 pt-2 text-sm font-medium text-stone-600">Authorize signature</p>
+                                        </div>
+                                </div>
+
+                                {/* ================= FOOTER INFO ================= */}
+                                <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                        <div className="rounded-xl bg-[#FCF5EA] p-4 text-center">
+                                                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Date & Time</p>
+                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">Dec 12:30</p>
+                                        </div>
+                                        <div className="rounded-xl bg-[#FCF5EA] p-4 text-center">
+                                                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Invoice Value</p>
+                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">{(Math.floor((detail?.orderdetail?.price / 100) * (100 - detail?.orderdetail?.discount)) * (detail?.orderdetail?.quantity)) + (Math.floor((detail?.orderdetail?.price / 100) * (25))) + (Math.floor((detail?.orderdetail?.price / 100) * (15)))}</p>
+                                        </div>
+                                        <div className="rounded-xl bg-[#FCF5EA] p-4 text-center">
+                                                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Payment</p>
+                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">COD</p>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </div>
+)
 }
 
 export default Invoice

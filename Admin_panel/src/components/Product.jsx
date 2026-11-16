@@ -17,6 +17,7 @@ function Product() {
         const [datas, setDatas] = useState([])
         const [count, setCount] = useState(null)
         const [images, setImages] = useState(Array(10).fill(null));
+        const inputCls = "w-full rounded-xl border border-slate-300 bg-sky-50/60 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all duration-200 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-200 sm:text-base";
 
         // const [state, setState] = useState(''); 
 
@@ -288,491 +289,288 @@ function Product() {
 
 
         return (
-                <>
+        <div className="w-full p-4 sm:p-6 lg:p-8">
+                <div className="mx-auto max-w-7xl">
 
-                        {/* <div className=" flex flex-col  items-center min-w-[100vw] min-h-[100vh] p-[50px]  bg-gray-600  pt-[70px]" onClick={handleProjectClick}> */}
-                        <div className=" flex flex-col  items-center ml-[15vw] w-[85vw]  min-h-[100vh] p-[10px]  bg-gray-200  pt-[70px]">
+                        {/* ================= PAGE TITLE ================= */}
+                        <div className="mb-6">
+                                <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">Products</h1>
+                                <p className="mt-1 text-sm text-slate-500 sm:text-base">
+                                        Manage your products, stock and prices.
+                                </p>
+                        </div>
 
-                                <div className="flex flex-col text-center  justify-center border-2 w-[85%] text-xl">
-                                        <div className="flex flex-row text-2xl font-bold font-serif ">
-                                                <div className="w-[140px] border-2 p-2 ">S. no.</div>
-                                                <div className="w-[210px] border-2 p-2 ">Name</div>
-                                                <div className="w-[140px] border-2 p-2 ">Price</div>
-                                                <div className="w-[140px] border-2 p-2 ">Off (%)</div>
-                                                <div className="w-[140px] border-2 p-2 ">Stock</div>
-                                                <div className="w-[200px] border-2 p-2 ">Category</div>
-                                                <div className="w-[280px] border-2 p-2 ">Description</div>
-                                                <div className="w-[140px] border-2 p-2 ">Update</div>
-                                        </div>
+                        {/* ================= PRODUCTS TABLE ================= */}
+                        <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-lg">
 
+                                {/* Header row (sirf badi screen par) */}
+                                <div className="hidden grid-cols-[3rem_1.5fr_5rem_4.5rem_4.5rem_1fr_2fr_7rem] gap-4 bg-sky-500 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white xl:grid">
+                                        <div>S.no.</div>
+                                        <div>Name</div>
+                                        <div>Price</div>
+                                        <div>Off (%)</div>
+                                        <div>Stock</div>
+                                        <div>Category</div>
+                                        <div>Description</div>
+                                        <div className="text-center">Update</div>
+                                </div>
+
+                                {/* Rows */}
+                                <div className="divide-y divide-sky-100">
                                         {datas.length >= 1 && datas.map((ittr, index) => (
-                                                <ProductElement ittr={ittr} setDatas={setDatas} count={count == datas.length ? index + 1 : (count - datas.length) + index + 1} />
-                                        ))} 
+                                                <ProductElement
+                                                        key={ittr?._id || index}
+                                                        ittr={ittr}
+                                                        setDatas={setDatas}
+                                                        count={count == datas.length ? index + 1 : (count - datas.length) + index + 1}
+                                                />
+                                        ))}
+                                </div>
 
-                                        <div>
-
+                                {/* Pagination */}
+                                {(count != datas.length || datas?.length >= 1) &&
+                                        <div className="flex items-center justify-center gap-3 border-t border-sky-100 bg-sky-50/60 px-4 py-4">
                                                 {(count != datas.length) &&
-                                                        <button className=" h-fit py-2 px-4 m-2 mx-4 rounded-md border hover:bg-blue-100 active:bg-cyan-100 active:border-cyan-600  font-semibold text-2xl" onClick={previousProduct}>Previous</button>
+                                                        <button
+                                                                className="rounded-xl border-2 border-sky-500 bg-white px-5 py-2.5 text-sm font-semibold text-sky-600 shadow-sm transition-all duration-200 hover:bg-sky-500 hover:text-white active:scale-95 sm:px-8 sm:text-base"
+                                                                onClick={previousProduct}
+                                                        >
+                                                                ← Previous
+                                                        </button>
                                                 }
 
                                                 {(datas?.length >= 1) &&
-                                                        <button className=" h-fit py-2 px-4 m-2 rounded-md border hover:bg-blue-100 active:bg-cyan-100 active:border-cyan-600  font-semibold text-2xl" onClick={nextProduct}>Next</button>
+                                                        <button
+                                                                className="rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-sky-600 hover:shadow-lg active:scale-95 sm:px-8 sm:text-base"
+                                                                onClick={nextProduct}
+                                                        >
+                                                                Next →
+                                                        </button>
                                                 }
                                         </div>
-                                </div>
-
-                                <div className="pt-[70px] flex flex-col text-center  justify-center border-2 w-[85%] text-xl">
-                                        {insertButton ?
-                                                <div className="w-full bg-white rounded-2xl shadow-lg border border-gray-200 p-6 my-4">
-
-                                                        {/* ================= HEADER ================= */}
-                                                        <div className="flex items-center justify-between mb-7 pb-5 border-b border-gray-100">
-
-                                                                <div className="flex items-center gap-3">
-
-                                                                        <div className="w-11 h-11 rounded-xl bg-green-100
-                                                                                        flex items-center justify-center
-                                                                                        text-green-700 font-bold text-lg">
-                                                                                {productSno}
-                                                                        </div>
-
-                                                                        <div>
-                                                                                <h3 className="text-xl font-bold text-gray-800">
-                                                                                        Add Product
-                                                                                </h3>
-
-                                                                                <p className="text-sm text-gray-500 mt-1">
-                                                                                        Enter product information and upload images
-                                                                                </p>
-                                                                        </div>
-
-                                                                </div>
-
-                                                                <div className="hidden sm:block text-xs text-gray-400">
-                                                                        Step {productSno}
-                                                                </div>
-
-                                                        </div>
-
-
-                                                        {/* ================= PRODUCT INFORMATION ================= */}
-
-                                                        <div className="mb-8">
-
-                                                                <div className="flex items-center gap-2 mb-5">
-
-                                                                        <div className="w-7 h-7 rounded-lg bg-gray-100
-                                                                                flex items-center justify-center
-                                                                                text-gray-600 text-sm font-bold">
-                                                                                1
-                                                                        </div>
-
-                                                                        <h4 className="text-base font-semibold text-gray-800">
-                                                                                Product Information
-                                                                        </h4>
-
-                                                                </div>
-
-
-                                                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-
-                                                                        {/* Product Name */}
-                                                                        <div className="lg:col-span-2">
-
-                                                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                                                        Product Name
-                                                                                </label>
-
-                                                                                <input
-                                                                                        type="text"
-                                                                                        placeholder="Enter product name..."
-                                                                                        onChange={e => setName(e.target.value)}
-                                                                                        value={name}
-                                                                                        className="w-full px-4 py-3 rounded-xl
-                                                                                                        border border-gray-300
-                                                                                                        bg-gray-50
-                                                                                                        text-gray-800
-                                                                                                        placeholder-gray-400
-                                                                                                        focus:bg-white
-                                                                                                        focus:border-green-500
-                                                                                                        focus:ring-2 focus:ring-green-100
-                                                                                                        outline-none transition-all"
-                                                                                />
-
-                                                                        </div>
-
-
-                                                                        {/* Price */}
-                                                                        <div>
-
-                                                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                                                        Price
-                                                                                </label>
-
-                                                                                <div className="relative">
-
-                                                                                        <span className="absolute left-4 top-1/2
-                                                                                                        -translate-y-1/2
-                                                                                                        text-gray-500 font-medium">
-                                                                                                ₹
-                                                                                        </span>
-
-                                                                                        <input
-                                                                                                type="number"
-                                                                                                placeholder="0"
-                                                                                                onChange={e => setPrice(e.target.value)}
-                                                                                                value={price}
-                                                                                                className="w-full pl-9 pr-4 py-3 rounded-xl
-                                                                                                                border border-gray-300
-                                                                                                                bg-gray-50
-                                                                                                                focus:bg-white
-                                                                                                                focus:border-green-500
-                                                                                                                focus:ring-2 focus:ring-green-100
-                                                                                                                outline-none transition-all"
-                                                                                        />
-
-                                                                                </div>
-
-                                                                        </div>
-
-
-                                                                        {/* Discount */}
-                                                                        <div>
-
-                                                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                                                        Discount
-                                                                                </label>
-
-                                                                                <div className="relative">
-
-                                                                                        <input
-                                                                                                type="number"
-                                                                                                placeholder="0"
-                                                                                                onChange={e => setDiscount(e.target.value)}
-                                                                                                value={discount}
-                                                                                                className="w-full px-4 pr-10 py-3 rounded-xl
-                                                                                                                border border-gray-300
-                                                                                                                bg-gray-50
-                                                                                                                focus:bg-white
-                                                                                                                focus:border-green-500
-                                                                                                                focus:ring-2 focus:ring-green-100
-                                                                                                                outline-none transition-all"
-                                                                                        />
-
-                                                                                        <span className="absolute right-4 top-1/2
-                                                                                                        -translate-y-1/2
-                                                                                                        text-gray-500 font-semibold">
-                                                                                                %
-                                                                                        </span>
-
-                                                                                </div>
-
-                                                                        </div>
-
-
-                                                                        {/* Stock */}
-                                                                        <div>
-
-                                                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                                                        Stock
-                                                                                </label>
-
-                                                                                <input
-                                                                                        type="number"
-                                                                                        placeholder="Available quantity"
-                                                                                        onChange={e => setStock(e.target.value)}
-                                                                                        value={stock}
-                                                                                        className="w-full px-4 py-3 rounded-xl border border-gray-300
-                                                                                                                bg-gray-50       
-                                                                                                                focus:bg-white
-                                                                                                                focus:border-green-500
-                                                                                                                focus:ring-2 focus:ring-green-100
-                                                                                                                outline-none transition-all"
-                                                                                />
-
-                                                                        </div>
-
-
-                                                                        {/* Category */}
-                                                                        <div className="lg:col-span-3">
-
-                                                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                                                        Category
-                                                                                </label>
-
-                                                                                <input
-                                                                                        type="text"
-                                                                                        placeholder="e.g. Electronics, Fashion, Shoes..."
-                                                                                        onChange={e => setcategory(e.target.value)}
-                                                                                        value={category}
-                                                                                        className="w-full px-4 py-3 rounded-xl
-                                                                                                        border border-gray-300
-                                                                                                        bg-gray-50
-                                                                                                        focus:bg-white
-                                                                                                        focus:border-green-500
-                                                                                                        focus:ring-2 focus:ring-green-100
-                                                                                                        outline-none transition-all"
-                                                                                />
-
-                                                                        </div>
-
-                                                                </div>
-
-                                                        </div>
-
-
-                                                        {/* ================= DESCRIPTION ================= */}
-
-                                                        <div className="mb-8">
-
-                                                                <div className="flex items-center gap-2 mb-5">
-
-                                                                        <div className="w-7 h-7 rounded-lg bg-gray-100
-                                                                                        flex items-center justify-center
-                                                                                        text-gray-600 text-sm font-bold">
-                                                                                2
-                                                                        </div>
-
-                                                                        <div>
-                                                                                <h4 className="text-base font-semibold text-gray-800">
-                                                                                        Product Description
-                                                                                </h4>
-
-                                                                                <p className="text-xs text-gray-400 mt-1">
-                                                                                        Give customers useful information about your product
-                                                                                </p>
-                                                                        </div>
-
-                                                                </div>
-
-
-                                                                <textarea
-                                                                        rows="5"
-                                                                        placeholder="Write a detailed description of your product..."
-                                                                        onChange={e => setDescription(e.target.value)}
-                                                                        value={description}
-                                                                        className="w-full px-4 py-3 rounded-xl
-                                                                                        border border-gray-300
-                                                                                        bg-gray-50
-                                                                                        text-gray-800
-                                                                                        placeholder-gray-400
-                                                                                        focus:bg-white
-                                                                                        focus:border-green-500
-                                                                                        focus:ring-2 focus:ring-green-100
-                                                                                        outline-none transition-all
-                                                                                        resize-none"
-                                                                />
-
-                                                                <div className="flex justify-end mt-2">
-
-                                                                        <span className="text-xs text-gray-400">
-                                                                                {description?.length || 0} characters
-                                                                        </span>
-
-                                                                </div>
-
-                                                        </div>
-
-
-                                                        {/* ================= PRODUCT IMAGES ================= */}
-
-                                                        <div>
-
-                                                                <div className="flex items-center justify-between mb-5">
-
-                                                                        <div className="flex items-center gap-2">
-
-                                                                                <div className="w-7 h-7 rounded-lg bg-gray-100
-                                                                                                        flex items-center justify-center
-                                                                                                        text-gray-600 text-sm font-bold">
-                                                                                        3
-                                                                                </div>
-
-                                                                                <div>
-                                                                                        <h4 className="text-base font-semibold text-gray-800">
-                                                                                                Product Images
-                                                                                        </h4>
-
-                                                                                        <p className="text-xs text-gray-400 mt-1">
-                                                                                                Upload 1 to 10 images
-                                                                                        </p>
-                                                                                </div>
-
-                                                                        </div>
-
-
-                                                                        {/* Image Counter */}
-                                                                        <div className="px-3 py-1.5 rounded-full
-                                                                                                bg-green-50
-                                                                                                border border-green-200
-                                                                                                text-green-600
-                                                                                                text-xs font-semibold">
-
-                                                                                {images.filter(Boolean).length}/10
-
-                                                                        </div>
-
-                                                                </div>
-
-
-                                                                {/* Image Grid */}
-                                                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-
-                                                                        {images.map((image, index) => (
-
-                                                                                <label
-                                                                                        key={index}
-                                                                                        className={`
-                                                                                                        relative aspect-square rounded-xl
-                                                                                                        overflow-hidden cursor-pointer
-                                                                                                        transition-all duration-200
-                                                                                                        ${image
-                                                                                                        ? "border border-gray-200 shadow-sm"
-                                                                                                        : "border-2 border-dashed border-gray-300 bg-gray-50 hover:border-green-400 hover:bg-green-50"
-                                                                                                } `}>
-
-                                                                                        {image ? (
-
-                                                                                                <>
-                                                                                                        {/* Selected Image */}
-                                                                                                        <img
-                                                                                                                src={URL.createObjectURL(image)}
-                                                                                                                alt={`Product ${index + 1}`}
-                                                                                                                className="w-full h-full object-cover"
-                                                                                                        />
-
-
-                                                                                                        {/* Top Badge */}
-                                                                                                        <span
-                                                                                                                className="
-                                                                                                                                absolute top-2 left-2
-                                                                                                                                bg-black/65 text-white
-                                                                                                                                text-[10px] font-semibold
-                                                                                                                                px-2 py-1 rounded-md
-                                                                                                                                "
-                                                                                                        >
-                                                                                                                {index === 0
-                                                                                                                        ? "MAIN IMAGE"
-                                                                                                                        : `IMAGE ${index + 1}`}
-                                                                                                        </span>
-
-
-                                                                                                        {/* Bottom Overlay */}
-                                                                                                        <div
-                                                                                                                className="
-                                                                                                                                absolute bottom-0 left-0 right-0
-                                                                                                                                bg-black/60
-                                                                                                                                text-white
-                                                                                                                                text-xs text-center
-                                                                                                                                py-2
-                                                                                                                                "
-                                                                                                        >
-                                                                                                                Click to change
-                                                                                                        </div>
-
-                                                                                                </>
-
-                                                                                        ) : (
-
-                                                                                                <div
-                                                                                                        className="
-                                                                                                                        w-full h-full
-                                                                                                                        flex flex-col
-                                                                                                                        items-center justify-center
-                                                                                                                "
-                                                                                                >
-
-                                                                                                        <div
-                                                                                                                className="
-                                                                                                                                        w-10 h-10
-                                                                                                                                        rounded-full
-                                                                                                                                        bg-white
-                                                                                                                                        border border-gray-200
-                                                                                                                                        flex items-center justify-center
-                                                                                                                                        text-2xl
-                                                                                                                                        text-gray-400
-                                                                                                                                        "
-                                                                                                        >
-                                                                                                                +
-                                                                                                        </div>
-
-
-                                                                                                        <span className="text-xs text-gray-500 mt-2">
-                                                                                                                Image {index + 1}
-                                                                                                        </span>
-
-
-                                                                                                        {index === 0 && (
-                                                                                                                <span className="text-[10px] text-green-600 mt-1 font-medium">
-                                                                                                                        Main image
-                                                                                                                </span>
-                                                                                                        )}
-
-                                                                                                </div>
-
-                                                                                        )}
-
-
-                                                                                        {/* File Input */}
-                                                                                        <input
-                                                                                                type="file"
-                                                                                                accept="image/*"
-                                                                                                className="hidden"
-                                                                                                onChange={(e) => {
-
-                                                                                                        const file = e.target.files[0];
-
-                                                                                                        if (!file) return;
-
-                                                                                                        const updatedImages = [...images];
-
-                                                                                                        updatedImages[index] = file;
-
-                                                                                                        setImages(updatedImages);
-
-                                                                                                }}
-                                                                                        />
-
-                                                                                </label>
-
-                                                                        ))}
-
-                                                                </div>
-
-                                                        </div>
-                                                        <div className="flex flex-col sm:flex-row gap-4 my-5">
-
-                                                                <button
-                                                                        type="button"
-                                                                        onClick={handleUpdateProduct}
-                                                                        className=" flex-1 py-3.5 px-6 rounded-xl bg-green-700 text-white font-semibold text-lg border border-green-700 shadow-sm hover:bg-green-800 hover:shadow-md active:scale-[0.98] transition-all duration-200">
-                                                                        Update
-                                                                </button>
-
-                                                                <button
-                                                                        type="button"
-                                                                        onClick={() => setInsertButton(!insertButton)}
-                                                                        className="sm:w-40 py-3.5 px-6 rounded-xl bg-red-700 text-white font-semibold text-lg border border-red-700 shadow-sm hover:bg-red-800 hover:shadow-md active:scale-[0.98] transition-all duration-200">
-                                                                        Hide
-                                                                </button>
-
-                                                        </div>
-
-                                                </div>
-
-
-                                                :
-                                                <button className=" bg-green-400 p-1  px-4 border-2 border-gray-500 rounded-md text-white hover:bg-green-500 hover:border-cyan-400 active:text-black transition-all font-semibold" onClick={e => setInsertButton(!insertButton)}>Add New Product</button>
-                                        }
-                                </div>
-
+                                }
                         </div>
 
+                        {/* ================= ADD PRODUCT ================= */}
+                        <div className="mt-8">
+                                {insertButton ?
+                                        <div className="w-full rounded-2xl border border-sky-200 bg-white p-4 shadow-lg sm:p-6">
 
+                                                {/* Header */}
+                                                <div className="mb-6 flex items-center justify-between border-b border-sky-100 pb-5">
+                                                        <div className="flex items-center gap-3">
+                                                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-lg font-bold text-sky-700">
+                                                                        {productSno}
+                                                                </div>
+                                                                <div>
+                                                                        <h3 className="text-lg font-bold text-slate-800 sm:text-xl">Add Product</h3>
+                                                                        <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+                                                                                Enter product information and upload images
+                                                                        </p>
+                                                                </div>
+                                                        </div>
+                                                        <div className="hidden text-xs text-slate-400 sm:block">Step {productSno}</div>
+                                                </div>
 
+                                                {/* 1. Product Information */}
+                                                <div className="mb-8">
+                                                        <div className="mb-5 flex items-center gap-2">
+                                                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sm font-bold text-sky-700">1</div>
+                                                                <h4 className="text-base font-semibold text-slate-800">Product Information</h4>
+                                                        </div>
 
-                </>
-        );
+                                                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
+
+                                                                {/* Product Name */}
+                                                                <div className="sm:col-span-2 xl:col-span-2">
+                                                                        <label className="mb-2 block text-sm font-semibold text-slate-700">Product Name</label>
+                                                                        <input
+                                                                                type="text"
+                                                                                placeholder="Enter product name..."
+                                                                                onChange={e => setName(e.target.value)}
+                                                                                value={name}
+                                                                                className={inputCls}
+                                                                        />
+                                                                </div>
+
+                                                                {/* Price */}
+                                                                <div>
+                                                                        <label className="mb-2 block text-sm font-semibold text-slate-700">Price</label>
+                                                                        <div className="relative">
+                                                                                <span className="absolute left-4 top-1/2 -translate-y-1/2 font-medium text-slate-500">₹</span>
+                                                                                <input
+                                                                                        type="number"
+                                                                                        placeholder="0"
+                                                                                        onChange={e => setPrice(e.target.value)}
+                                                                                        value={price}
+                                                                                        className={`${inputCls} pl-9`}
+                                                                                />
+                                                                        </div>
+                                                                </div>
+
+                                                                {/* Discount */}
+                                                                <div>
+                                                                        <label className="mb-2 block text-sm font-semibold text-slate-700">Discount</label>
+                                                                        <div className="relative">
+                                                                                <input
+                                                                                        type="number"
+                                                                                        placeholder="0"
+                                                                                        onChange={e => setDiscount(e.target.value)}
+                                                                                        value={discount}
+                                                                                        className={`${inputCls} pr-10`}
+                                                                                />
+                                                                                <span className="absolute right-4 top-1/2 -translate-y-1/2 font-semibold text-slate-500">%</span>
+                                                                        </div>
+                                                                </div>
+
+                                                                {/* Stock */}
+                                                                <div>
+                                                                        <label className="mb-2 block text-sm font-semibold text-slate-700">Stock</label>
+                                                                        <input
+                                                                                type="number"
+                                                                                placeholder="Available quantity"
+                                                                                onChange={e => setStock(e.target.value)}
+                                                                                value={stock}
+                                                                                className={inputCls}
+                                                                        />
+                                                                </div>
+
+                                                                {/* Category */}
+                                                                <div className="sm:col-span-2 xl:col-span-3">
+                                                                        <label className="mb-2 block text-sm font-semibold text-slate-700">Category</label>
+                                                                        <input
+                                                                                type="text"
+                                                                                placeholder="e.g. Electronics, Fashion, Shoes..."
+                                                                                onChange={e => setcategory(e.target.value)}
+                                                                                value={category}
+                                                                                className={inputCls}
+                                                                        />
+                                                                </div>
+                                                        </div>
+                                                </div>
+
+                                                {/* 2. Description */}
+                                                <div className="mb-8">
+                                                        <div className="mb-5 flex items-center gap-2">
+                                                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sm font-bold text-sky-700">2</div>
+                                                                <div>
+                                                                        <h4 className="text-base font-semibold text-slate-800">Product Description</h4>
+                                                                        <p className="mt-0.5 text-xs text-slate-400">Give customers useful information about your product</p>
+                                                                </div>
+                                                        </div>
+
+                                                        <textarea
+                                                                rows="5"
+                                                                placeholder="Write a detailed description of your product..."
+                                                                onChange={e => setDescription(e.target.value)}
+                                                                value={description}
+                                                                className={`${inputCls} resize-none`}
+                                                        />
+
+                                                        <div className="mt-2 flex justify-end">
+                                                                <span className="text-xs text-slate-400">{description?.length || 0} characters</span>
+                                                        </div>
+                                                </div>
+
+                                                {/* 3. Product Images */}
+                                                <div>
+                                                        <div className="mb-5 flex items-center justify-between">
+                                                                <div className="flex items-center gap-2">
+                                                                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sm font-bold text-sky-700">3</div>
+                                                                        <div>
+                                                                                <h4 className="text-base font-semibold text-slate-800">Product Images</h4>
+                                                                                <p className="mt-0.5 text-xs text-slate-400">Upload 1 to 10 images</p>
+                                                                        </div>
+                                                                </div>
+
+                                                                <div className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-600">
+                                                                        {images.filter(Boolean).length}/10
+                                                                </div>
+                                                        </div>
+
+                                                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+                                                                {images.map((image, index) => (
+                                                                        <label
+                                                                                key={index}
+                                                                                className={`relative aspect-square cursor-pointer overflow-hidden rounded-xl transition-all duration-200 ${image
+                                                                                        ? "border border-sky-200 shadow-sm"
+                                                                                        : "border-2 border-dashed border-sky-300 bg-sky-50/60 hover:border-sky-500 hover:bg-sky-50"
+                                                                                        }`}
+                                                                        >
+                                                                                {image ? (
+                                                                                        <>
+                                                                                                <img
+                                                                                                        src={URL.createObjectURL(image)}
+                                                                                                        alt={`Product ${index + 1}`}
+                                                                                                        className="h-full w-full object-cover"
+                                                                                                />
+                                                                                                <span className="absolute left-2 top-2 rounded-md bg-slate-900/70 px-2 py-1 text-[10px] font-semibold text-white">
+                                                                                                        {index === 0 ? "MAIN IMAGE" : `IMAGE ${index + 1}`}
+                                                                                                </span>
+                                                                                                <div className="absolute inset-x-0 bottom-0 bg-slate-900/60 py-2 text-center text-xs text-white">
+                                                                                                        Click to change
+                                                                                                </div>
+                                                                                        </>
+                                                                                ) : (
+                                                                                        <div className="flex h-full w-full flex-col items-center justify-center">
+                                                                                                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-sky-200 bg-white text-2xl text-sky-400">
+                                                                                                        +
+                                                                                                </div>
+                                                                                                <span className="mt-2 text-xs text-slate-500">Image {index + 1}</span>
+                                                                                                {index === 0 && (
+                                                                                                        <span className="mt-1 text-[10px] font-medium text-sky-600">Main image</span>
+                                                                                                )}
+                                                                                        </div>
+                                                                                )}
+
+                                                                                <input
+                                                                                        type="file"
+                                                                                        accept="image/*"
+                                                                                        className="hidden"
+                                                                                        onChange={(e) => {
+                                                                                                const file = e.target.files[0];
+                                                                                                if (!file) return;
+                                                                                                const updatedImages = [...images];
+                                                                                                updatedImages[index] = file;
+                                                                                                setImages(updatedImages);
+                                                                                        }}
+                                                                                />
+                                                                        </label>
+                                                                ))}
+                                                        </div>
+                                                </div>
+
+                                                {/* Buttons */}
+                                                <div className="my-6 flex flex-col gap-3 sm:flex-row sm:gap-4">
+                                                        <button
+                                                                type="button"
+                                                                onClick={handleUpdateProduct}
+                                                                className="flex-1 rounded-xl bg-sky-500 px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-200 hover:bg-sky-600 hover:shadow-lg active:scale-[0.98] sm:text-lg"
+                                                        >
+                                                                Add Product
+                                                        </button>
+
+                                                        <button
+                                                                type="button"
+                                                                onClick={() => setInsertButton(!insertButton)}
+                                                                className="rounded-xl border-2 border-red-200 bg-red-50 px-6 py-3.5 text-base font-semibold text-red-600 transition-all duration-200 hover:bg-red-500 hover:text-white active:scale-[0.98] sm:w-40 sm:text-lg"
+                                                        >
+                                                                Hide
+                                                        </button>
+                                                </div>
+                                        </div>
+                                        :
+                                        <button
+                                                className="w-full rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-sky-600 hover:shadow-lg active:scale-95 sm:w-auto sm:text-base"
+                                                onClick={e => setInsertButton(!insertButton)}
+                                        >
+                                                + Add New Product
+                                        </button>
+                                }
+                        </div>
+                </div>
+        </div>
+);
 };
 
 export default Product

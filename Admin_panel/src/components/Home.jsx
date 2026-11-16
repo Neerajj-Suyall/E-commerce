@@ -28,46 +28,51 @@ function Home() {
 
 
         return (
-                <>
+        <div className="w-full p-4 sm:p-6 lg:p-8">
+                <div className="mx-auto max-w-7xl">
 
-                        <div className=" flex flex-col  items-center ml-[15vw] w-[85vw] h-[100vh] p-[50px]   bg-gray-200 pt-[70px]">
-
-                                <div className="flex flex-col text-center  justify-center border-2 w-[80%] text-xl">
-                                        <div className="flex flex-row text-2xl font-bold font-serif ">
-                                                <div className="flex-1 border-2 p-2 overflow-clip">S.no.</div>
-                                                <div className="flex-2 border-2 p-2 ">Name</div>
-                                                <div className="flex-2 border-2 p-2 ">Phone no.</div>
-                                                <div className="flex-3 border-2 p-2 ">Email</div>
-                                                <div className="flex-3 border-2 p-2 ">Role</div>
-                                                <div className="flex-2 border-2 p-2 ">Update</div>
-                                        </div>
-
-                                        {datas.map((ittr, index) => (
-                                                <HomeElement ittr={ittr} index={index} setDatas={setDatas} count={count == datas.length ? index + 1 : (count - datas.length) + index + 1} />
-                                        ))}
-
-                                        {/* <HomeElement/> */}
-
-
-
-                                        {/* <div className="flex flex-row uppercase   ">
-                                                        <div className="flex-1 border-2 p-2 ">1.</div>
-                                                        <div className="flex-2 border-2 p-2 ">neeraj</div>
-                                                        <div className="flex-2 border-2 p-2">123456789</div>
-                                                        <div className="flex-2 border-2 p-2">ExampleAbc@.gmail</div>
-                                                        <div className="flex-2 border-2 p-2">Admin</div>
-                                                        <div className="flex-2 border-2 p-2 flex flex-col justify-evenly items-center ">        
-                                                                <button className=" bg-green-400 p-1 px-4 border-2 border-gray-500 rounded-md text-white hover:bg-green-500 hover:border-cyan-400 active:text-black transition-all font-semibold "  >{editButton ?  "Update": "Edit"}</button>
-                                                        </div>
-                                                </div> */}
-
+                        {/* ================= PAGE TITLE ================= */}
+                        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                        <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">Users</h1>
+                                        <p className="mt-1 text-sm text-slate-500 sm:text-base">
+                                                Manage your users and their roles.
+                                        </p>
                                 </div>
-
-
+                                <span className="w-fit rounded-full bg-sky-100 px-4 py-1.5 text-sm font-semibold text-sky-700">
+                                        {datas.length} {datas.length === 1 ? "user" : "users"}
+                                </span>
                         </div>
 
-                </>
-        )
+                        {/* ================= USERS TABLE ================= */}
+                        <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-lg">
+
+                                {/* Header row (sirf desktop par) */}
+                                <div className="hidden grid-cols-[4rem_1.5fr_1.5fr_2fr_1.5fr_1.5fr] gap-4 bg-sky-500 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white md:grid">
+                                        <div>S.no.</div>
+                                        <div>Name</div>
+                                        <div>Phone no.</div>
+                                        <div>Email</div>
+                                        <div>Role</div>
+                                        <div className="text-center">Update</div>
+                                </div>
+
+                                {/* Rows */}
+                                <div className="divide-y divide-sky-100">
+                                        {datas.map((ittr, index) => (
+                                                <HomeElement
+                                                        key={ittr?._id || index}
+                                                        ittr={ittr}
+                                                        index={index}
+                                                        setDatas={setDatas}
+                                                        count={count == datas.length ? index + 1 : (count - datas.length) + index + 1}
+                                                />
+                                        ))}
+                                </div>
+                        </div>
+                </div>
+        </div>
+)
 }
 
 export default Home

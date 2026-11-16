@@ -75,21 +75,6 @@ if (!updatedOrder) {
 let quantity = updatedOrder.orderdetail.map((ittr) => {return {productid :ittr.productid, quantity :ittr.quantity}} )
  console.log("quantity   = ",  quantity);
 
-// const quantityManage = await productdb.bulkWrite(
-//     quantity.map(([productId, qty]) => ({
-//         updateOne: {
-//             filter: {
-//                 _id: productId,
-//                 quantity: { $gte: qty }
-//             },
-//             update: {
-//                 $inc: {
-//                     quantity: -Number(qty)
-//                 }
-//             }
-//         }
-//     }))
-// );
 
 for (const item of quantity) {
     await productdb.findByIdAndUpdate(

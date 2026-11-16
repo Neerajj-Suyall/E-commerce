@@ -2,8 +2,9 @@
 // import reactLogo from './assets/react.svg'
 // import viteLogo from '/vite.svg'
 // import React, { useState }  from 'react';
-import "./App.css"
+// import "./App.css"
 import Header from "./components/Header"
+import Footer from "./components/Footer.jsx"
 import { Link, Outlet, ScrollRestoration } from "react-router-dom"
 import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import constant from "../constant.js";
@@ -74,41 +75,48 @@ function App() {
         //         console.log("cartRedux", cartRedux);
         // }, [cartRedux])
 
-        return (
+       return (
+        <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#FCF5EA] text-stone-800">
 
-                //  {(username === null) &&
-                <div className="top_root relative">
-                {(username !== null) &&
-                 <>
-                        <Header />
-                                {/* <div className="flex flex-col wrap-normal fixed top-[50px] right-0  justify-center items-center rounded-lg bg-transparent gap-3" > 
-                                {cartRedux.map((ittr, index) => (
-                                        <div className="flex flex-row border-2 border-cyan-400 bg-blue-200  rounded-lg ">
-                                                <div className='  text-3xl p-2  border-2 rounded-lg bg-cyan-50 m-2 font-semibold font-mono border-gray-400' key={index}>{index + 1}.{ittr} */}
-                                                           {/* <button className="border-2  ml-2 p-1 px-4 w-fit rounded-lg bg-red-200 font-semibold hover:bg-red-300  active:bg-red-500  active:text-white" onClick={e =>dispatch(oneNotification(index))} >Hide </button> */}
-                                                           {/* <button className="border-2  ml-2 p-1 px-4 w-fit rounded-lg bg-red-200 font-semibold hover:bg-red-300  active:bg-red-500  active:text-white" >Hide </button>
-                                                </div>
+                {/* ================= LOGGED IN ================= */}
+                {(username !== null) && (
+                        <>
+                                <Header username={username} />
+
+                                <main className="w-full flex-1">
+                                        <Outlet />
+                                </main>
+
+                                <Footer />
+                                <ScrollRestoration />
+                        </>
+                )}
+
+                {/* ================= NOT LOGGED IN ================= */}
+                {(username === null) && (
+                        <div className="flex flex-1 flex-col items-center justify-center bg-[#FCF5EA] px-4 py-8 sm:px-6 lg:px-8">
+                                <div className="w-full max-w-md rounded-2xl border border-amber-200 bg-white p-6 text-center shadow-lg sm:p-10">
+                                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-3xl sm:h-20 sm:w-20 sm:text-4xl">
+                                                🔒
                                         </div>
-                                        ))}
-                                 </div>            */}
-                        <Outlet />
-                        <ScrollRestoration />
-                </>
-                                }
-
-                  {(username === null) &&
-                        <div className="flex flex-col justify-center items-center h-[100vh] text-6xl bg-amber-200 p-4" >
-                                        <Link to="/login">
-                                                You are not login  
-                                                <button className=" bg-red-400  p-4 border-2 border-gray-500 rounded-md text-white hover:bg-red-500 hover:border-cyan-400 active:text-black transition-all font-semibold"> Please Login</button>
-
-
+                                        <h1 className="mb-2 text-2xl font-bold text-stone-800 sm:text-3xl">
+                                                You are not logged in
+                                        </h1>
+                                        <p className="mb-6 text-sm text-stone-600 sm:text-base">
+                                                Please login to continue.
+                                        </p>
+                                        <Link
+                                                to="/login"
+                                                className="inline-block w-full rounded-lg bg-amber-600 px-6 py-3 text-base font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95 sm:w-auto sm:px-10"
+                                        >
+                                                Please Login
                                         </Link>
                                 </div>
-                 }
+                        </div>
+                )}
 
-                 <ToastContainer
-                         position="top-right"
+                <ToastContainer
+                        position="top-right"
                         autoClose={3000}
                         hideProgressBar={false}
                         newestOnTop={true}
@@ -116,12 +124,8 @@ function App() {
                         pauseOnHover
                         theme="colored"
                 />
-
-                </div>
-                // 
-               
-                       
-        )
+        </div>
+)
 }
 
 export default App

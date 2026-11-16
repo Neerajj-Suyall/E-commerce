@@ -12,6 +12,7 @@ function ProductDetails() {
         const { id } = useParams();
         const [datas, setDatas] = useState('')
         const [reviews, setReviews] = useState('')
+const [selectedImg, setSelectedImg] = useState(0);
         const cartRedux = useSelector((state) => state.cart);
         const dispatch = useDispatch();
 
@@ -129,85 +130,129 @@ function ProductDetails() {
 
 
 
-        return (
-                <>
-                        {(datas?.length == 1) &&
-                                <div className='home_main rounded pb-[0] justify-center' onClick={handleClick}>
-                                        <div className='detail_main  rounded p-0 m-0 justify-center border-2 border-gray-300 shadow-sm'>
-                                                <div className=' detail_top  rounded '>
-                                                        <img src={image[datas[0]?.category[0] + (Math.floor(Math.random() * 10) + 1)]} alt="CardImage" className=' rounded ' />
-                                                </div>
-                                                <div className='detail_top rounded bg-gray-200'>
+        		return (
+		<>
+			{(datas?.length == 1) &&
+				<div className='relative w-full min-h-screen flex justify-center bg-[#FCF5EA] px-2 sm:px-4 py-6 sm:py-10 overflow-hidden' onClick={handleClick}>
 
-                                                        <div className='center detail_product font-bold'>{datas[0].name}</div>
-                                                        <div className='flex  flex-row gap-10   justify-center '>
-                                                                <span className='detail_price font-semibold'>Rs. {Math.floor((datas[0].price / 100) * (100 - datas[0].discount))}
-                                                                        <span className='detail_discount'>{datas[0].price}
-                                                                        </span>
-                                                                </span>
-                                                        </div>
-                                                        <div className="detail_percentage ">
-                                                                <span className="text-gray-500 font-normal">Discount    </span>
-                                                                {datas[0].discount}%
-                                                        </div>
-                                                        <div className="detail_stock ">
-                                                                <span className="text-gray-500 font-medium">Stock </span>
-                                                                {datas[0].stock}
-                                                        </div>
-                                                        <div className="detail_stock">
-                                                                <span className="text-gray-500  font-medium">Rating </span>
-                                                                {datas[0].rating}*
-                                                        </div>
-                                                        <div className="detail_stock text-blue-400">
-                                                                {datas[0].category}
-                                                        </div>
-                                                        <div className="detail_discription">
-                                                                {datas[0].description}
-                                                        </div>
-                                                        {/* <div className='detail_like'>
-                                                        <div className=' cartdetail'>Add to cart</div>
-                                                </div> */}
+					{/* Decorative background blobs */}
+					<div className="absolute -top-16 -left-16 w-56 h-56 sm:w-72 sm:h-72 bg-cyan-200/40 rounded-full blur-3xl"></div>
+					<div className="absolute -bottom-16 -right-16 w-56 h-56 sm:w-72 sm:h-72 bg-orange-200/40 rounded-full blur-3xl"></div>
 
-                                                        {(findCart(datas[0]._id) !== true) &&
-                                                                <button className='w-[80%] m-8 p-1 rounded-xl border-2 border-gray-400 bg-red-300 text-2xl hover:bg-red-400 active:text-white transition-all' id='addCart'>Add to cart</button>
-                                                        }
-                                                        {(findCart(datas[0]._id) === true) &&
-                                                                <button className='w-[80%] m-8 p-1 rounded-xl border-2 border-gray-400 bg-green-200 text-2xl hover:bg-green-400 active:text-white transition-all' id='removeCart'>Cart added</button>
-                                                        }
+					<div className='relative flex flex-col md:flex-row w-full max-w-5xl rounded-3xl shadow-xl overflow-hidden bg-white'>
 
-                                                        {/* <div className='detail_like rounded detail_button'>
-                                                        <Link  to={`/app/product/booking/${id}`} className='w-[100%] bg-yellow-50 border border-gray-300 rounded text-2xl p-1'>Proceed to pay</Link>
-                                                </div> */}
+						{/* Image section */}
+												{/* Image section */}
+						<div className='w-full md:w-1/2 flex flex-col items-center justify-center gap-3 p-4 sm:p-6 bg-gray-50'>
 
+							{/* Main image */}
+							<img
+								src={datas[0]?.images?.[selectedImg]}
+								alt="CardImage"
+								className='rounded-2xl w-full h-56 sm:h-72 md:h-80 object-cover shadow-md'
+							/>
 
-                                                        <Link to={`/app/product/booking/${id}`} ><button className='w-[80%] m-8 p-1 rounded-xl border-2 border-gray-400 bg-yellow-300  text-2xl hover:bg-yellow-400 active:text-gray-600 transition-all'>Proceed to pay</button></Link>
-                                                        <div className="flex flex-col justify-center items-center ">
-                                                                {reviews.length}
-                                                                {(reviews.length == 0) &&
-                                                                        <button className='w-[80%] m-8 p-1 rounded-xl border-2 border-gray-400 bg-red-300 text-2xl hover:bg-red-400 active:text-white transition-all' id='reviewsratings' >See review</button>
-                                                                }
-                                                                {(reviews.length >= 1) &&
-                                                                        reviews.map(ittr => (
-                                                                                (ittr.review.length >= 2) &&
-                                                                                <div className=" border w-[80%] rounded-md px-4 m-2">
-                                                                                        <div className="text-left">rating : {ittr.rating} star</div>
-                                                                                        <div className=" resize-none  break-words whitespace-pre-wrap rounded-md px-2 text-xl font-semibold w-[80%] " readOnly>{ittr.review}</div>
-                                                                                        <button className='w-[80%] m-8 p-1 rounded-xl border-2 border-gray-400 bg-red-300 text-2xl hover:bg-red-400 active:text-white transition-all' onClick={() => { setReviews("") }}        >hide</button>
+							{/* Thumbnails */}
+							<div className='flex flex-row flex-wrap gap-2 justify-center w-full'>
+								{Array.from({ length: 10 }).map((_, index) => (
+									datas[0]?.images?.[index] &&
+									<img
+										key={index}
+										src={datas[0].images[index]}
+										alt={`thumbnail-${index}`}
+										onClick={() => setSelectedImg(index)}
+										className={`w-12 h-12 sm:w-16 sm:h-16 object-cover rounded-lg cursor-pointer border-2 transition-all
+											${selectedImg === index ? 'border-cyan-400 scale-105' : 'border-gray-200 hover:border-cyan-300'}`}
+									/>
+								))}
+							</div>
+						</div>
 
-                                                                                </div>
-                                                                        ))
-                                                                }
-                                                        </div>
+						{/* Info section */}
+						<div className='w-full md:w-1/2 flex flex-col gap-3 p-5 sm:p-8'>
 
-                                                </div>
+							<div className='inline-block self-center md:self-start text-xs sm:text-sm font-semibold text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full'>
+								{datas[0].category}
+							</div>
 
+							<div className='text-center md:text-left text-2xl sm:text-3xl font-extrabold text-gray-800'>
+								{datas[0].name}
+							</div>
 
-                                        </div>
+							<div className='flex flex-row gap-3 sm:gap-4 justify-center md:justify-start items-center flex-wrap'>
+								<span className='text-2xl sm:text-3xl font-bold text-gray-800'>
+									Rs. {Math.floor((datas[0].price / 100) * (100 - datas[0].discount))}
+								</span>
+								<span className='text-sm sm:text-base text-gray-400 line-through'>
+									Rs. {datas[0].price}
+								</span>
+								<span className='text-xs sm:text-sm font-bold text-white bg-green-500 px-2.5 py-1 rounded-full'>
+									{datas[0].discount}% OFF
+								</span>
+							</div>
 
+							<div className='flex flex-wrap gap-2 justify-center md:justify-start mt-1'>
+								<span className="flex items-center gap-1 text-xs sm:text-sm font-semibold bg-yellow-50 text-yellow-600 px-3 py-1.5 rounded-full">
+									★ {datas[0].rating}
+								</span>
+								<span className="text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
+									Stock: {datas[0].stock}
+								</span>
+							</div>
 
-                                </div>}
-                </>
-        )
+							<div className="text-sm sm:text-base text-gray-600 leading-relaxed mt-1">
+								{datas[0].description}
+							</div>
+
+							<div className='flex flex-col sm:flex-row gap-2 sm:gap-3 mt-3'>
+								{(findCart(datas[0]._id) !== true) &&
+									<button className='w-full sm:flex-1 p-2.5 sm:p-3 rounded-xl font-semibold bg-gradient-to-r from-red-300 to-red-400 text-white text-sm sm:text-base shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all' id='addCart'>
+										Add to cart
+									</button>
+								}
+								{(findCart(datas[0]._id) === true) &&
+									<button className='w-full sm:flex-1 p-2.5 sm:p-3 rounded-xl font-semibold bg-gradient-to-r from-green-300 to-green-400 text-white text-sm sm:text-base shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all' id='removeCart'>
+										Cart added
+									</button>
+								}
+
+								<Link to={`/app/product/booking/${id}`} className='w-full sm:flex-1'>
+									<button className='w-full p-2.5 sm:p-3 rounded-xl font-semibold bg-gradient-to-r from-yellow-300 to-yellow-400 text-gray-800 text-sm sm:text-base shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all'>
+										Proceed to pay
+									</button>
+								</Link>
+							</div>
+
+							{/* Reviews */}
+							<div className="flex flex-col items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+								{(reviews.length == 0) &&
+									<button className='w-full sm:w-[80%] p-2.5 sm:p-3 rounded-xl border-2 border-gray-200 text-sm sm:text-base font-semibold text-gray-700 hover:bg-gray-50 active:bg-gray-100 transition-all' id='reviewsratings'>
+										See reviews
+									</button>
+								}
+								{(reviews.length >= 1) &&
+									reviews.map((ittr, index) => (
+										(ittr.review.length >= 2) &&
+										<div key={index} className="border border-gray-200 w-full sm:w-[90%] rounded-xl px-4 py-3 bg-gray-50">
+											<div className="flex items-center gap-1 text-left text-sm sm:text-base font-semibold text-yellow-600">
+												★ {ittr.rating}
+											</div>
+											<div className="resize-none break-words whitespace-pre-wrap rounded-md px-0 pt-1 text-sm sm:text-base text-gray-700 w-full">
+												{ittr.review}
+											</div>
+											<button className='mt-2 px-4 py-1.5 rounded-lg border-2 border-gray-200 text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100 active:bg-gray-200 transition-all' onClick={() => { setReviews("") }}>
+												hide
+											</button>
+										</div>
+									))
+								}
+							</div>
+						</div>
+					</div>
+				</div>
+			}
+		</>
+	)
 }
 
 export default ProductDetails

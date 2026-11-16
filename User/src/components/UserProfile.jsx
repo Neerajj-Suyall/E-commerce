@@ -9,7 +9,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../App.css"
 
 function UserProfile() {
-        const dispatch = useDispatch();
+        const dispatch = useDispatch(); 
         const [userData, setUserData] = useState([])
         const [defaultAddress, setDefaultAddress] = useState({})
         const [selectedAddress, setSelectedAddress] = useState(false);
@@ -112,149 +112,190 @@ function UserProfile() {
                 return
         }
 
-        return (
-                <>
-                        <div className='flex flex-row flex-wrap justify-around p-[250px]  pt-[70px] bg-gray-200 w-full  '>
-                                <div className='flex-2 flex flex-col p-4 h-fit gap-2'>
-                                        <div className='flex-4 flex flex-col justify-center items-center py-6 '>
-                                                <img src={image.H5} className='border-2 rounded-full h-[500px] w-[500px] bg-red-300' />
-                                                <div className=' py-2 text-3xl font-bold uppercase'>{userData[0]?.name}</div>
-                                        </div>
+        	return (
+		<>
+			<div className="relative min-h-screen w-full flex justify-center bg-[#FCF5EA] px-3 sm:px-6 lg:px-10 py-8 sm:py-12 overflow-hidden">
 
-                                        <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'> Name: <span className='font-bold uppercase text-3xl'> {userData[0]?.name}</span></div>
-                                        <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>  Phone No.: <span className='font-bold uppercase text-3xl'>  {userData[0]?.phoneNo}</span></div>
-                                        <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>  Email: <span className='font-bold uppercase text-3xl'>  {userData[0]?.email}</span></div>
-                                        <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>  Date of Birth: <span className='font-bold uppercase text-3xl'>  {userData[0]?.dateofBirth}</span></div>
-                                        {userData[0]?.address?.length >= 1 &&
-                                                <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'> default Address: <span className='font-bold uppercase text-3xl'>   {userData[0]?.defaultAddress?.name}, {userData[0]?.defaultAddress?.address}, {userData[0]?.defaultAddress?.city}, {userData[0]?.defaultAddress?.state} - {userData[0]?.defaultAddress?.zip}</span></div>
-                                        }
-                                        {/* <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>  City: <span className='font-bold uppercase text-3xl'>  {userData[0]?.address[0].city}</span></div>
-                                        <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>  State: <span className='font-bold uppercase text-3xl'>  {userData[0]?.address[0].state}</span></div>
-                                        <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>  Zip: <span className='font-bold uppercase text-3xl'>  {userData[0]?.address[0].zip}</span></div>          */}
-                                        {selectedAddress &&
-                                                <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>
-                                                        Default Address:
+				{/* Decorative background blobs */}
+				<div className="absolute -top-16 -left-16 w-56 h-56 sm:w-72 sm:h-72 bg-cyan-200/40 rounded-full blur-3xl"></div>
+				<div className="absolute -bottom-16 -right-16 w-56 h-56 sm:w-72 sm:h-72 bg-orange-200/40 rounded-full blur-3xl"></div>
 
-                                                        <div className=" flex flex-row gap-3 ">
+				<div className="relative w-full max-w-3xl flex flex-col gap-4 sm:gap-6">
 
-                                                                <select id="old-address"
-                                                                        value={defaultAddress}
-                                                                        onChange={(e) => setDefaultAddress([e.target.value])}
-                                                                        className=" flex flex-row w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 font-bold uppercase text-3xl"  >
+					{/* Profile header card */}
+					<div className="bg-white rounded-3xl shadow-xl p-5 sm:p-8 flex flex-col items-center gap-2">
+						<img
+							src={image.H5}
+							alt="profile"
+							className="border-4 border-cyan-100 rounded-full h-28 w-28 sm:h-40 sm:w-40 object-cover bg-red-300"
+						/>
+						<div className="text-lg sm:text-2xl font-bold uppercase text-gray-800 mt-2">
+							{userData[0]?.name}
+						</div>
+					</div>
 
-                                                                        <option value="">Select Address</option>
-                                                                        {userData[0]?.address?.length >= 1 && userData[0]?.address?.map((address, index) => (
-                                                                                <option key={index} value={index}>
-                                                                                        {address.name}, {address.address}, {address.city}, {address.state} - {address.zip}
-                                                                                </option>
-                                                                        ))}
+					{/* Info card */}
+					<div className="bg-white rounded-3xl shadow-xl p-5 sm:p-8 flex flex-col gap-3">
 
-                                                                </select>
-                                                                <button className='px-4  border-2 rounded-md border-gray-500 shadow-2xs text-3xl hover:border-blue-500 active:bg-cyan-400 ' onClick={HandleDefault}>select </button>
-                                                                <button className='px-4  border-2 rounded-md border-gray-500 shadow-2xs text-3xl hover:border-blue-500 active:bg-cyan-400 ' onClick={e => setSelectedAddress(!selectedAddress)}> Add</button>
+						<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base hover:bg-cyan-50 active:bg-cyan-100 transition-colors">
+							<span className="text-gray-500">Name</span>
+							<span className="font-bold uppercase text-base sm:text-lg text-gray-800">{userData[0]?.name}</span>
+						</div>
 
+						<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base hover:bg-cyan-50 active:bg-cyan-100 transition-colors">
+							<span className="text-gray-500">Phone No.</span>
+							<span className="font-bold uppercase text-base sm:text-lg text-gray-800">{userData[0]?.phoneNo}</span>
+						</div>
 
-                                                        </div>
+						<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base hover:bg-cyan-50 active:bg-cyan-100 transition-colors">
+							<span className="text-gray-500">Email</span>
+							<span className="font-bold uppercase text-base sm:text-lg text-gray-800 break-all">{userData[0]?.email}</span>
+						</div>
 
+						<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base hover:bg-cyan-50 active:bg-cyan-100 transition-colors">
+							<span className="text-gray-500">Date of Birth</span>
+							<span className="font-bold uppercase text-base sm:text-lg text-gray-800">{userData[0]?.dateofBirth}</span>
+						</div>
 
+						{userData[0]?.address?.length >= 1 &&
+							<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base hover:bg-cyan-50 active:bg-cyan-100 transition-colors gap-1">
+								<span className="text-gray-500">Default Address</span>
+								<span className="font-bold uppercase text-base sm:text-lg text-gray-800 text-right">
+									{userData[0]?.defaultAddress?.name}, {userData[0]?.defaultAddress?.address}, {userData[0]?.defaultAddress?.city}, {userData[0]?.defaultAddress?.state} - {userData[0]?.defaultAddress?.zip}
+								</span>
+							</div>
+						}
 
-                                                </div>
-                                        }
+						{selectedAddress &&
+							<div className="flex flex-col gap-2 py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base">
+								Default Address:
 
-                                        {!selectedAddress &&
-                                                <div className='flex flex-col py-2 px-4 border-2 w-full rounded-lg font-semibold text-1xl hover:bg-blue-100 active:bg-blue-200'>
-                                                        Add Address:
-                                                        <button className='px-4  border-2 rounded-md border-gray-500 shadow-2xs text-3xl hover:border-blue-500 active:bg-cyan-400 ' onClick={e => setSelectedAddress(!selectedAddress)}> Add</button>
-                                                </div>
-                                        }
+								<div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+									<select
+										id="old-address"
+										value={defaultAddress}
+										onChange={(e) => setDefaultAddress([e.target.value])}
+										className="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 font-bold uppercase text-sm sm:text-base"
+									>
+										<option value="">Select Address</option>
+										{userData[0]?.address?.length >= 1 && userData[0]?.address?.map((address, index) => (
+											<option key={index} value={index}>
+												{address.name}, {address.address}, {address.city}, {address.state} - {address.zip}
+											</option>
+										))}
+									</select>
+									<div className="flex gap-2">
+										<button className="flex-1 sm:flex-none px-4 py-2 border-2 rounded-lg border-gray-300 shadow-sm text-sm sm:text-base font-semibold hover:border-cyan-400 active:bg-cyan-400 active:text-white transition-all" onClick={HandleDefault}>
+											Select
+										</button>
+										<button className="flex-1 sm:flex-none px-4 py-2 border-2 rounded-lg border-gray-300 shadow-sm text-sm sm:text-base font-semibold hover:border-cyan-400 active:bg-cyan-400 active:text-white transition-all" onClick={e => setSelectedAddress(!selectedAddress)}>
+											Add
+										</button>
+									</div>
+								</div>
+							</div>
+						}
 
+						{!selectedAddress &&
+							<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 py-2.5 px-4 border-2 border-gray-100 w-full rounded-xl font-semibold text-sm sm:text-base">
+								<span>Add Address</span>
+								<button className="px-4 py-2 border-2 rounded-lg border-gray-300 shadow-sm text-sm sm:text-base font-semibold hover:border-cyan-400 active:bg-cyan-400 active:text-white transition-all" onClick={e => setSelectedAddress(!selectedAddress)}>
+									Add
+								</button>
+							</div>
+						}
 
-                                        {selectedAddress &&
-                                                // New Address Fields if User Doesn't Choose Old Address
-                                                <div className=" space-y-4 border my-4 p-10 rounded-lg bg-gray-50">
-                                                        <div>
-                                                                <label htmlFor="name" className="flex flex-col  rounded-lg font-semibold text-1xl ">Full Name</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="name"
-                                                                        value={name}
-                                                                        onChange={(e) => setName(e.target.value)}
-                                                                        required
-                                                                        className=" border-2 w-full px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 hover:bg-blue-100 active:bg-blue-200"
-                                                                />
-                                                        </div>
+						{selectedAddress &&
+							// New Address Fields if User Doesn't Choose Old Address
+							<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-2 border-gray-100 my-2 p-4 sm:p-8 rounded-2xl bg-gray-50">
 
-                                                        <div>
-                                                                <label htmlFor="address" className="flex flex-col  rounded-lg font-semibold text-1xl">Address</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="address"
-                                                                        value={address}
-                                                                        onChange={(e) => setAddress(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                                                />
-                                                        </div>
+								<div className="flex flex-col gap-1">
+									<label htmlFor="name" className="font-semibold text-sm text-gray-700">Full Name</label>
+									<input
+										type="text"
+										id="name"
+										value={name}
+										onChange={(e) => setName(e.target.value)}
+										required
+										className="border-2 border-gray-200 w-full px-3 py-2 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 bg-white"
+									/>
+								</div>
 
-                                                        <div>
-                                                                <label htmlFor="city" className="flex flex-col  rounded-lg font-semibold text-1xl">City</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="city"
-                                                                        value={city}
-                                                                        onChange={(e) => setCity(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 hover:bg-blue-100 active:bg-blue-200"
-                                                                />
-                                                        </div>
+								<div className="flex flex-col gap-1">
+									<label htmlFor="address" className="font-semibold text-sm text-gray-700">Address</label>
+									<input
+										type="text"
+										id="address"
+										value={address}
+										onChange={(e) => setAddress(e.target.value)}
+										required
+										className="border-2 border-gray-200 w-full px-3 py-2 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 bg-white"
+									/>
+								</div>
 
-                                                        <div>
-                                                                <label htmlFor="state" className="flex flex-col  rounded-lg font-semibold text-1xl">State</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="state"
-                                                                        value={state}
-                                                                        onChange={(e) => setState(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 hover:bg-blue-100 active:bg-blue-200"
-                                                                />
-                                                        </div>
+								<div className="flex flex-col gap-1">
+									<label htmlFor="city" className="font-semibold text-sm text-gray-700">City</label>
+									<input
+										type="text"
+										id="city"
+										value={city}
+										onChange={(e) => setCity(e.target.value)}
+										required
+										className="border-2 border-gray-200 w-full px-3 py-2 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 bg-white"
+									/>
+								</div>
 
-                                                        <div>
-                                                                <label htmlFor="zip" className="flex flex-col  rounded-lg font-semibold text-1xl">ZIP Code</label>
-                                                                <input
-                                                                        type="text"
-                                                                        id="zip"
-                                                                        value={zip}
-                                                                        onChange={(e) => setZip(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 hover:bg-blue-100 active:bg-blue-200"
-                                                                />
-                                                        </div>
+								<div className="flex flex-col gap-1">
+									<label htmlFor="state" className="font-semibold text-sm text-gray-700">State</label>
+									<input
+										type="text"
+										id="state"
+										value={state}
+										onChange={(e) => setState(e.target.value)}
+										required
+										className="border-2 border-gray-200 w-full px-3 py-2 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 bg-white"
+									/>
+								</div>
 
-                                                        <div>
-                                                                <label htmlFor="phoneNo" className="flex flex-col  rounded-lg font-semibold text-1xl">Mobile no.</label>
-                                                                <input
-                                                                        type="number"
-                                                                        id="phoneNo"
-                                                                        value={phoneNo}
-                                                                        onChange={(e) => setPhoneNo(e.target.value)}
-                                                                        required
-                                                                        className="w-full px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 hover:bg-blue-100 active:bg-blue-200"
-                                                                />
-                                                        </div>
-                                                        <div className='flex flex-row justify-center items-center m-1 pt-6' >
-                                                                <button className='  px-4 py-2  border-2 rounded-md border-gray-500 shadow-2xs text-3xl hover:border-blue-500 active:bg-cyan-400 ' onClick={HandleNewAddress}> Submit</button>
-                                                                <button className='  px-4 py-2  border-2 rounded-md border-gray-500 shadow-2xs text-3xl hover:border-blue-500 active:bg-cyan-400 ' onClick={e => setSelectedAddress(!selectedAddress)}> Cancel</button>
-                                                        </div>
-                                                </div>
-                                        }
+								<div className="flex flex-col gap-1">
+									<label htmlFor="zip" className="font-semibold text-sm text-gray-700">ZIP Code</label>
+									<input
+										type="text"
+										id="zip"
+										value={zip}
+										onChange={(e) => setZip(e.target.value)}
+										required
+										className="border-2 border-gray-200 w-full px-3 py-2 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 bg-white"
+									/>
+								</div>
 
+								<div className="flex flex-col gap-1">
+									<label htmlFor="phoneNo" className="font-semibold text-sm text-gray-700">Mobile no.</label>
+									<input
+										type="number"
+										id="phoneNo"
+										value={phoneNo}
+										onChange={(e) => setPhoneNo(e.target.value)}
+										required
+										className="border-2 border-gray-200 w-full px-3 py-2 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 bg-white"
+									/>
+								</div>
 
-                                </div>
-                        </div>
-                </>
-        )
+								<div className="col-span-1 sm:col-span-2 flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
+									<button className="w-full sm:w-auto px-6 py-2.5 border-2 rounded-lg border-gray-300 shadow-sm text-sm sm:text-base font-semibold hover:border-cyan-400 active:bg-cyan-400 active:text-white transition-all" onClick={HandleNewAddress}>
+										Submit
+									</button>
+									<button className="w-full sm:w-auto px-6 py-2.5 border-2 rounded-lg border-gray-300 shadow-sm text-sm sm:text-base font-semibold hover:border-red-400 active:bg-red-400 active:text-white transition-all" onClick={e => setSelectedAddress(!selectedAddress)}>
+										Cancel
+									</button>
+								</div>
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		</>
+	)
 }
 
 export default UserProfile

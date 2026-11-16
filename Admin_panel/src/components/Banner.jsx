@@ -136,292 +136,99 @@ function Banner() {
         }, [])
 
 
+        const slots = [
+        { image: image1, setImage: setImage1, banner: banner1 },
+        { image: image2, setImage: setImage2, banner: banner2 },
+        { image: image3, setImage: setImage3, banner: banner3 },
+        { image: image4, setImage: setImage4, banner: banner4 },
+        { image: image5, setImage: setImage5, banner: banner5 },
+        { image: image6, setImage: setImage6, banner: banner6 },
+        { image: image7, setImage: setImage7, banner: banner7 },
+        { image: image8, setImage: setImage8, banner: banner8 },
+        { image: image9, setImage: setImage9, banner: banner9 },
+        { image: image10, setImage: setImage10, banner: banner10 },
+];
 
 
-        return (
-                <>
 
-                        {/* <div className=" flex flex-col  items-center min-w-[100vw] min-h-[100vh] p-[50px]  bg-gray-600  pt-[70px]" onClick={handleProjectClick}> */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3  flex flex-col  items-center ml-[15vw] w-[85vw] h-[100vh] p-[50px]   bg-gray-200 pt-[70px]">
 
-                                {/* Image 1 */}
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image1 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image1)}
-                                                        alt="Image 1"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 1 +
-                                                // </div>
-                                                <img
-                                                        src={banner1}
-                                                        alt="Image 1"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
+       return (
+        <div className="w-full p-4 sm:p-6 lg:p-8">
+                <div className="mx-auto max-w-7xl">
 
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage1(e.target.files[0] || null)}
-                                        />
-                                </label>
-
-                                {/* Image 2 */}
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image2 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image2)}
-                                                        alt="Image 2"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 2 +
-                                                // </div>
-                                                <img
-                                                        src={banner2}
-                                                        alt="Image 2"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage2(e.target.files[0] || null)}
-                                        />
-                                </label>
-
-                                {/* Image 3 */}
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image3 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image3)}
-                                                        alt="Image 3"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 3 +
-                                                // </div>
-                                                <img
-                                                        src={banner3}
-                                                        alt="Image 3"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage3(e.target.files[0] || null)}
-                                        />
-                                </label>
-
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image4 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image4)}
-                                                        alt="Image 4"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 4 +
-                                                // </div>
-                                                <img
-                                                        src={banner4}
-                                                        alt="Image 4"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage4(e.target.files[0] || null)}
-                                        />
-                                </label>
-
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image5 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image5)}
-                                                        alt="Image 5"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 5 +
-                                                // </div>
-                                                        <img
-                                                        src={banner5}
-                                                        alt="Image 5"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage5(e.target.files[0] || null)}
-                                        />
-                                </label>
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image6 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image6)}
-                                                        alt="Image 6"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 6 +
-                                                // </div>
-                                                <img
-                                                        src={banner6}
-                                                        alt="Image 6"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage6(e.target.files[0] || null)}
-                                        />
-                                </label>
-
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image7 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image7)}
-                                                        alt="Image 7"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 7 +
-                                                // </div>
-                                                <img
-                                                        src={banner7}
-                                                        alt="Image 7"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage7(e.target.files[0] || null)}
-                                        />
-                                </label>
-
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image8 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image8)}
-                                                        alt="Image 8"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 8 +
-                                                // </div>
-                                                <img
-                                                        src={banner8}
-                                                        alt="Image 8"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage8(e.target.files[0] || null)}
-                                        />
-                                </label>
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image9 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image9)}
-                                                        alt="Image 9"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 9 +
-                                                // </div>
-                                                <img
-                                                        src={banner9}
-                                                        alt="Image 9"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage9(e.target.files[0] || null)}
-                                        />
-                                </label>
-                                <label className="border border-dashed p-3 rounded-lg cursor-pointer">
-                                        {image10 ? (
-                                                <img
-                                                        src={URL.createObjectURL(image10)}
-                                                        alt="Image 10"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        ) : (
-                                                // <div className="h-32 flex items-center justify-center">
-                                                //         Image 10 +
-                                                // </div>
-                                                <img
-                                                        src={banner10}
-                                                        alt="Image 10"
-                                                        className="w-full aspect-square object-cover"
-                                                />
-                                        )}
-
-                                        <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) => setImage10(e.target.files[0] || null)}
-                                        />
-                                </label>
-                                
+                        {/* ================= PAGE TITLE ================= */}
+                        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                        <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">Banners</h1>
+                                        <p className="mt-1 text-sm text-slate-500 sm:text-base">
+                                                Click on any box to choose a new image. Upload up to 10 banners.
+                                        </p>
+                                </div>
                                 <button
-                                type="button"
-                                onClick={handleUpdateBanner}
-                                className="bg-green-600 text-white px-6 py-2 rounded-lg"
-                        >
-                                Add Banners
-                        </button>
-
-
-
+                                        type="button"
+                                        onClick={handleUpdateBanner}
+                                        className="w-full rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-sky-600 hover:shadow-lg active:scale-95 sm:w-auto sm:text-base"
+                                >
+                                        Add Banners
+                                </button>
                         </div>
 
-                        
+                        {/* ================= BANNER GRID ================= */}
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+                                {slots.map((slot, index) => (
+                                        <label
+                                                key={index}
+                                                className="group relative block cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed border-sky-300 bg-white p-2 shadow-sm transition-all duration-200 hover:border-sky-500 hover:shadow-lg sm:p-3"
+                                        >
+                                                {/* Number badge */}
+                                                <span className="absolute left-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-sky-500 text-xs font-bold text-white shadow sm:left-4 sm:top-4">
+                                                        {index + 1}
+                                                </span>
 
+                                                {/* New image preview / saved banner / empty placeholder */}
+                                                {slot.image ? (
+                                                        <img
+                                                                src={URL.createObjectURL(slot.image)}
+                                                                alt={`Image ${index + 1}`}
+                                                                className="aspect-square w-full rounded-xl object-cover"
+                                                        />
+                                                ) : slot.banner ? (
+                                                        <img
+                                                                src={slot.banner}
+                                                                alt={`Image ${index + 1}`}
+                                                                className="aspect-square w-full rounded-xl object-cover"
+                                                        />
+                                                ) : (
+                                                        <div className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-xl bg-sky-50 text-sky-400">
+                                                                <span className="text-3xl">＋</span>
+                                                                <span className="text-xs font-medium sm:text-sm">Add image</span>
+                                                        </div>
+                                                )}
 
+                                                {/* Hover hint */}
+                                                <div className="pointer-events-none absolute inset-2 flex items-center justify-center rounded-xl bg-slate-900/40 text-sm font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:inset-3">
+                                                        Change image
+                                                </div>
 
-                </>
-        );
+                                                {/* New selection tag */}
+                                                {slot.image &&
+                                                        <span className="absolute bottom-3 right-3 rounded-full bg-green-500 px-2 py-0.5 text-[10px] font-bold text-white shadow sm:bottom-4 sm:right-4 sm:text-xs">
+                                                                New
+                                                        </span>
+                                                }
+
+                                                <input
+                                                        type="file"
+                                                        accept="image/*"
+                                                        className="hidden"
+                                                        onChange={(e) => slot.setImage(e.target.files[0] || null)}
+                                                />
+                                        </label>
+                                ))}
+                        </div>
+                </div>
+        </div>
+)
 };
 
 export default Banner

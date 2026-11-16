@@ -197,85 +197,107 @@ const bannerImages = banner.length > 0
         }
 
         return (
-                <>
-                        <div className='home_main' onClick={HomeClick}>
+        <div
+                className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8"
+                onClick={HomeClick}
+        >
+                <div className="mx-auto max-w-7xl">
 
-                              {/* Banner Slider */}
+                {/* ================= BANNER SLIDER (full width, auto height) ================= */}
+                {/* ================= BANNER SLIDER ================= */}
 {bannerImages.length > 0 && (
-    <div className="relative w-screen flex justify-center items-center overflow-hidden">
+        <div className="relative mb-8 overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-lg">
 
-        {/* Image */}
-        <img
-            src={bannerImages[currentBanner]}
-            alt={`Banner ${currentBanner + 1}`}
-            className="w-screen h-auto max-h-[80vh] object-contain block"
-        />
-
-        {/* Previous Button */}
-        <button
-            onClick={() => setCurrentBanner(
-                prev => (prev - 1 + bannerImages.length) % bannerImages.length
-            )}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 text-white px-4 py-2 rounded-full"
-        >
-            ❮
-        </button>
-
-        {/* Next Button */}
-        <button
-            onClick={() => setCurrentBanner(
-                prev => (prev + 1) % bannerImages.length
-            )}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 text-white px-4 py-2 rounded-full"
-        >
-            ❯
-        </button>
-
-        {/* Slider Indicators */}
-        <div className="absolute bottom-4 flex gap-2">
-            {bannerImages.map((item, index) => (
-                <button
-                    key={index}
-                    onClick={() => setCurrentBanner(index)}
-                    className={`w-3 h-3 rounded-full ${
-                        currentBanner === index
-                            ? "bg-white"
-                            : "bg-gray-400"
-                    }`}
+                {/* Image (height auto, poori image dikhegi) */}
+                <img
+                        src={bannerImages[currentBanner]}
+                        alt={`Banner ${currentBanner + 1}`}
+                        className="block h-auto w-full"
                 />
-            ))}
-        </div>
 
-    </div>
+
+                {/* Previous Button */}
+                <button
+                        onClick={() => setCurrentBanner(
+                                prev => (prev - 1 + bannerImages.length) % bannerImages.length
+                        )}
+                        className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-stone-800 shadow-md backdrop-blur transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95 sm:left-4 sm:h-11 sm:w-11"
+                >
+                        ❮
+                </button>
+
+                {/* Next Button */}
+                <button
+                        onClick={() => setCurrentBanner(
+                                prev => (prev + 1) % bannerImages.length
+                        )}
+                        className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-stone-800 shadow-md backdrop-blur transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95 sm:right-4 sm:h-11 sm:w-11"
+                >
+                        ❯
+                </button>
+
+                {/* Slider Indicators */}
+                <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2">
+                        {bannerImages.map((item, index) => (
+                                <button
+                                        key={index}
+                                        onClick={() => setCurrentBanner(index)}
+                                        className={`h-2.5 rounded-full transition-all duration-300 ${currentBanner === index
+                                                ? "w-6 bg-amber-600"
+                                                : "w-2.5 bg-white/80 hover:bg-white"
+                                                }`}
+                                />
+                        ))}
+                </div>
+        </div>
 )}
 
+                {/* ================= PAGE CONTENT ================= */}
+                <div className="mx-auto max-w-7xl px-3 pb-10 pt-8 sm:px-6 lg:px-8">
 
-                                {/* <div> */}
-                                {(datas?.length >= 1) &&
-
-                                        datas.map((ittr, index) => (
-                                                <Card ittr={ittr} cart={findCart(ittr._id)} />
-                                        ))}
-                                {/* </div> */}
-
-
-                                <div >
-                                        {(count != datas.length) &&
-                                                <button className=" h-fit py-2 px-4 rounded-md border hover:bg-blue-100 active:bg-cyan-100 active:border-cyan-600  font-semibold text-2xl" id="Previous">Previous</button>
-                                        }
-
-                                        {(datas?.length >= 1) &&
-                                                <button className=" h-fit py-2 px-4 rounded-md border hover:bg-blue-100 active:bg-cyan-100 active:border-cyan-600  font-semibold text-2xl" id="Next">Next</button>
-                                        }
+                        {/* Section Title */}
+                        {(datas?.length >= 1) &&
+                                <div className="mb-5">
+                                        <h2 className="text-xl font-bold text-stone-800 sm:text-2xl">Featured Products</h2>
+                                        <p className="mt-1 text-sm text-stone-500 sm:text-base">Handpicked items just for you</p>
                                 </div>
+                        }
 
+                        {/* Products Grid */}
+                        {(datas?.length >= 1) &&
+                                <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                                        {datas.map((ittr, index) => (
+                                                <Card key={ittr?._id || index} ittr={ittr} cart={findCart(ittr._id)} />
+                                        ))}
+                                </div>
+                        }
 
+                        {/* Pagination */}
+                        <div className="mt-8 flex flex-row items-center justify-center gap-3 sm:gap-5">
+                                {(count != datas.length) &&
+                                        <button
+                                                className="rounded-xl border-2 border-amber-600 bg-white px-5 py-2.5 text-sm font-semibold text-amber-700 shadow-sm transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95 sm:px-8 sm:text-base"
+                                                id="Previous"
+                                        >
+                                                ← Previous
+                                        </button>
+                                }
 
+                                {(datas?.length >= 1) &&
+                                        <button
+                                                className="rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-amber-700 hover:shadow-lg active:scale-95 sm:px-8 sm:text-base"
+                                                id="Next"
+                                        >
+                                                Next →
+                                        </button>
+                                }
                         </div>
+                        </div>
+                        
 
-
-                </>
-        )
+                </div>
+        </div>
+)
 }
 
 export default Home

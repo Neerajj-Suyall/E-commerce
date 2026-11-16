@@ -1,7 +1,12 @@
 import mongoose from "mongoose";
+import dotenv from "dotenv";
+dotenv.config();
+
 
 try {
-        await mongoose.connect("mongodb://127.0.0.1/ecommerce")
+        // await mongoose.connect("mongodb://127.0.0.1/ecommerce")
+        await mongoose.connect(process.env.MONGO_URI);
+           console.log("MongoDB Atlas banner Connected Successfully");
 } catch (error) {
         console.log(error);
         process.exit()
