@@ -14,7 +14,7 @@ function DetailElement() {
         useEffect(() => {
                 console.log("id", Searching);
 
-                fetch(`http://localhost:3002/products/search/${Searching}`, {
+                fetch(`${constant.domain}/products/search/${Searching}`, {
                         method: "GET",
                         credentials: "include"
                 }).then(res => {
@@ -34,7 +34,7 @@ function DetailElement() {
 
 
         const extraSearch = ( button ,e)=>{
-                  fetch(`http://localhost:3002/products/search/${Searching}/${button}`, {
+                  fetch(`${constant.domain}/products/search/${Searching}/${button}`, {
                 //   fetch(`http://localhost:3002/products/abcd/${Searching}`, {
                         method: "POST",
                          headers: {

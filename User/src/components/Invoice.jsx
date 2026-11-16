@@ -11,7 +11,7 @@ function Invoice() {
         // const [detail.shippingdetail?.name, setUser] = useState([]);
 
            useEffect(() => {
-                        fetch(`http://localhost:3002/order/invoice/${id}`, {
+                        fetch(`${constant.domain}/order/invoice/${id}`, {
                                 method: "GET",
                                 credentials: "include"
                         }).then(res => {

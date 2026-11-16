@@ -32,10 +32,10 @@ const UploadBanners = async (req, res) => {
     {
         $set: bannerData
     },
-    {
-        new: true,
-        runValidators: true
-    }
+    // {
+    //     new: true,
+    //     runValidators: true
+    // }
 );
 
         return res.status(200).json({

@@ -56,7 +56,7 @@ const inputCls = "w-full rounded-xl border border-stone-300 bg-[#FCF5EA]/60 px-4
                 }
 
                 //api to save data
-                fetch(`http://localhost:3002/user/Address`, {
+                fetch(`${constant.domain}/user/Address`, {
                         method: "POST",
                         headers: {
                                 "Content-Type": "application/json"
@@ -109,7 +109,7 @@ const inputCls = "w-full rounded-xl border border-stone-300 bg-[#FCF5EA]/60 px-4
                 // console.log("abc");
 
 
-                fetch(`http://localhost:3002/order/${id}`, {
+                fetch(`${constant.domain}/order/${id}`, {
                         method: "POST",
                         headers: {
                                 "Content-Type": "application/json"
@@ -150,7 +150,7 @@ const inputCls = "w-full rounded-xl border border-stone-300 bg-[#FCF5EA]/60 px-4
 
 
         useEffect(() => {
-                fetch(`http://localhost:3002/products/${id}`, {
+                fetch(`${constant.domain}/products/${id}`, {
                         method: "GET",
                         credentials: "include"
                 }).then(res => {

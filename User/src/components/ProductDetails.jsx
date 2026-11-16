@@ -19,7 +19,7 @@ const [selectedImg, setSelectedImg] = useState(0);
         useEffect(() => {
                 console.log("id", id);
 
-                fetch(`http://localhost:3002/products/${id}`, {
+                fetch(`${constant.domain}/products/${id}`, {
                         method: "GET",
                         credentials: "include"
                 }).then(res => {
