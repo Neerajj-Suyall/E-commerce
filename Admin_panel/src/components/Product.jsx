@@ -21,7 +21,6 @@ function Product() {
 
         // const [state, setState] = useState(''); 
 
-
         //image uploading code start
         //
         // base 64 code
@@ -304,8 +303,9 @@ function Product() {
                         <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-lg">
 
                                 {/* Header row (sirf badi screen par) */}
-                                <div className="hidden grid-cols-[3rem_1.5fr_5rem_4.5rem_4.5rem_1fr_2fr_7rem] gap-4 bg-sky-500 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white xl:grid">
+                                <div className="hidden grid-cols-[2rem_6rem_2fr_4rem_3.5rem_4rem_1.2fr_2fr_5rem] gap-4 bg-sky-500 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white xl:grid">
                                         <div>S.no.</div>
+                                        <div>Image</div>
                                         <div>Name</div>
                                         <div>Price</div>
                                         <div>Off (%)</div>
@@ -574,7 +574,5 @@ function Product() {
 };
 
 export default Product
-
-
 
 // FormData  b use karna hai 

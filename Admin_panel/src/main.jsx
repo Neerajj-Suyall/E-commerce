@@ -10,6 +10,7 @@ import Report from './components/Report.jsx'
 import LogOut from './components/LogOut.jsx'
 import Testing from './components/Testing.jsx'
 import Banner from './components/Banner.jsx'
+import Edit from './components/Edit.jsx'
 // import { Provider } from 'react-redux'
 
 
@@ -25,6 +26,8 @@ const router = createBrowserRouter(
                         <Route path='Product' element={<Product />} />
                         <Route path='Report' element={<Report />} />
                         <Route path='Banner' element={<Banner />} />
+                        <Route path='Product/:id' element={<Edit />} />
+
             </Route>
         </>
     )

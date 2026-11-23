@@ -47,7 +47,7 @@ const nextPrevious = (async (req, res) => {
 
 const productDetail = (async (req, res) => {
   const userSearch = req.params.prodname;
-  console.log(userSearch)
+  console.log("productDetail")
   if (req.params.prodname.length >= 1) {
 
     const products = await productdb.find({ _id: userSearch })
@@ -83,7 +83,7 @@ const productList = (async (req, res) => {
 
 
 const handleAdminProductEdit = (async (req, res) => {
-  // console.log("req.params.id = ", req.params.id);
+  // console.log("req.params.id =ia ama here  ", );
 
   const userid = new mongoose.Types.ObjectId(req.params.id);
 

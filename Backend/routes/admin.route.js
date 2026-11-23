@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { handleAdminUsersData , handleAdminAccess, Adminlogin, Adminlogout, handleAdminName, AdminTesting ,handleImage, handleAdminProductAdd } from "../controllers/admins.controller.js";
+import { handleAdminUsersData , handleAdminAccess, Adminlogin, Adminlogout, handleAdminName, AdminTesting ,handleImage, handleAdminProductAdd, handleAdminProductEdit } from "../controllers/admins.controller.js";
 import { authadminLogin } from "../middleware/adminAuth.middleware.js";
 import { uploadProductImages } from "../middleware/upload.middleware.js";
 import {uploadBanners} from "../middleware/banner.middleware.js"
@@ -27,6 +27,7 @@ const upload = multer({ dest: "uploads/" });
         router.get("/userdata", authadminLogin, handleAdminUsersData)
         // router.post("/ProductAdd", authadminLogin, handleAdminProductAdd) //original 
         router.post("/ProductAdd",  uploadProductImages,  handleAdminProductAdd)
+        router.post("/ProductEdit/:id",  uploadProductImages,  handleAdminProductEdit)
         router.post("/:id", authadminLogin, handleAdminAccess)
         
 

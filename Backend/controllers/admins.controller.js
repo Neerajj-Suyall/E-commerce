@@ -7,6 +7,7 @@ import cloudinary from "../config/cloudinary.js";
 import mongoose from "mongoose";
 import upload from "../models/multer.model.js";
 import bcrypt from "bcrypt";
+import fs from "fs"
 
 
 const Adminlogout = async (req, res) => {
@@ -191,6 +192,7 @@ const handleAdminProductAdd = async (req, res) => {
 
                 let images = [];
                 
+                
 
                 for (const file of req.files) {
                         const result = await cloudinary.uploader.upload(file.path, {
@@ -198,6 +200,7 @@ const handleAdminProductAdd = async (req, res) => {
                         });
 
                         images.push(result.secure_url);
+                        await fs.promises.unlink(file.path);
                 }
 
                 const product = products[0];
@@ -237,6 +240,124 @@ const handleAdminProductAdd = async (req, res) => {
         }
 };
 
+// const handleAdminProductEdit = async (req, res) => {
+        // temp files hatane ke liye (error aane par bhi uploads/ folder saaf rahe)
+const removeTempFiles = async (files = []) => {
+        for (const file of files) {
+                try {
+                        await fs.promises.unlink(file.path);
+                } catch (e) { /* pehle hi hat chuki ho to ignore */ }
+        }
+};
+
+// Cloudinary URL se public_id nikalna (purani image delete karne ke liye)
+const getPublicId = (url) => {
+        const match = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-zA-Z0-9]+$/);
+        return match ? match[1] : null;
+};
+
+const handleAdminProductEdit = async (req, res) => {
+        const files = req.files || [];
+
+        try {
+                const { id } = req.params;
+
+                // 1. "order" ko parse karo
+                let order;
+                try {
+                        order = JSON.parse(req.body.order);
+                } catch (e) {
+                        await removeTempFiles(files);
+                        return res.status(400).json({ success: false, message: "Invalid image order" });
+                }
+
+                // 2. Kam se kam 1 aur zyada se zyada 10 images
+                if (!Array.isArray(order) || order.length < 1 || order.length > 10) {
+                        await removeTempFiles(files);
+                        return res.status(400).json({
+                                success: false,
+                                message: "Product must have between 1 and 10 images",
+                        });
+                }
+
+                // 3. "__new__" ki ginti nayi files ke barabar honi chahiye
+                const newCount = order.filter(item => item === "__new__").length;
+                if (newCount !== files.length) {
+                        await removeTempFiles(files);
+                        return res.status(400).json({
+                                success: false,
+                                message: "Uploaded files do not match the image order",
+                        });
+                }
+
+                // 4. Product dhundo
+                const product = await productdb.findById(id);
+                if (!product) {
+                        await removeTempFiles(files);
+                        return res.status(404).json({ success: false, message: "Product not found" });
+                }
+
+                // 5. Purani image ka URL isi product ka hi hona chahiye
+                const currentImages = product.images || [];
+                const invalidUrl = order.some(item => item !== "__new__" && !currentImages.includes(item));
+                if (invalidUrl) {
+                        await removeTempFiles(files);
+                        return res.status(400).json({ success: false, message: "Invalid image in order" });
+                }
+
+                // 6. Nayi files Cloudinary par upload karo
+                const uploaded = [];
+                for (const file of files) {
+                        const result = await cloudinary.uploader.upload(file.path, {
+                                folder: "products",
+                        });
+                        uploaded.push(result.secure_url);
+                        await fs.promises.unlink(file.path);
+                }
+
+                // 7. Final list banao: har "__new__" ki jagah nayi image ka URL (kramshah)
+                let nextNew = 0;
+                const finalImages = order.map(item =>
+                        item === "__new__" ? uploaded[nextNew++] : item
+                );
+
+                // 8. Database mein save karo
+                const updated = await productdb.findByIdAndUpdate(
+                        id,
+                        { $set: { images: finalImages } },
+                        { new: true }
+                );
+
+                // 9. (Optional) jo images hata di gayi, unhe Cloudinary se bhi hata do
+                //    Agar ye nahi chahiye to is poore block ko hata do.
+                const removed = currentImages.filter(url => !finalImages.includes(url));
+                for (const url of removed) {
+                        try {
+                                const publicId = getPublicId(url);
+                                if (publicId) await cloudinary.uploader.destroy(publicId);
+                        } catch (e) {
+                                console.error("Cloudinary delete error:", e.message);
+                        }
+                }
+
+                return res.status(200).json({
+                        success: true,
+                        message: "Product images updated successfully",
+                        images: updated.images,
+                });
+
+        } catch (error) {
+                console.error("PRODUCT EDIT ERROR:", error);
+                await removeTempFiles(files);
+
+                return res.status(error.name === "CastError" ? 400 : 500).json({
+                        success: false,
+                        message: error.name === "CastError" ? "Invalid product id" : error.message,
+                });
+        }
+};
+// }
 
 
-export { handleAdminUsersData, handleAdminAccess, Adminlogin, Adminlogout, handleAdminName, AdminTesting, handleImage, handleAdminProductAdd }
+
+export { handleAdminUsersData, handleAdminAccess, Adminlogin, Adminlogout, handleAdminName, AdminTesting, handleImage, handleAdminProductAdd, handleAdminProductEdit}
