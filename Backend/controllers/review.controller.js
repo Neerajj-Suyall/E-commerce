@@ -1,9 +1,9 @@
 import reviewRatingsdb from "../models/review.model.js";
 import Orderlists from "../models/orders.model.js";
-
+import sendMail from "../utils/sendMail.js";
 
 const insertReview = (async (req, res) => {
-      console.log("req.body", req.body);
+      console.log("insertReview", req.body);
       // console.log(req.body);
       let id = req.authData.id
 
@@ -14,6 +14,31 @@ const insertReview = (async (req, res) => {
       if (validation.modifiedCount == 1) {
             const offers = await reviewRatingsdb.insertOne({ userid: id, ...req.body })
             console.log(offers);
+
+              await sendMail(
+                  `${req.body?.email}`,                                   // to
+                  "Thank You for Your Review ❤️ We Appreciate Your Feedback!",                        // subject
+                  `
+                  <div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; border: 1px solid #fde68a; border-radius: 12px; overflow: hidden;">
+                        <div style="background: #d97706; color: #ffffff; padding: 20px; text-align: center;">
+                              <h2 style="margin: 0;">Thank You for Your Review!</h2>
+                        </div>
+
+                        <div style="padding: 24px; color: #44403c;">
+                              <p style="font-size: 16px;">Hello <b>${req.body.username}</b>,</p>
+
+                              <p>Thank you for taking the time to share your valuable feedback with us.</p>
+
+                              <p>Your review means a lot to us and helps other customers make better shopping decisions.</p>
+
+                              <p>We truly appreciate your support and look forward to serving you again!</p>
+
+                              <p style="margin-top: 24px; font-size: 13px; color: #78716c;">
+                              Thank you for shopping with My Store.
+                              </p>
+                        </div>
+                  </div>` // msg
+                  );
 
             res.status(200).json(offers).end()
             return
