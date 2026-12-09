@@ -48,6 +48,7 @@ const orderitem = async (req, res) => {
 
 // for one Detail
 const itemDetail = async (req, res) => {
+        console.log("invoice data");
 
        let id = req.params.id
        const orders = await Orderlists.find({ _id: id })

@@ -3,6 +3,7 @@ import "../App.css"
 import image from '../assets/Image/index.js'
 import { useParams } from "react-router-dom"
 import { useEffect } from "react";
+import constant from "../../constant.js";
 
 function Invoice() {
         const { id } = useParams();
@@ -17,13 +18,19 @@ function Invoice() {
                         }).then(res => {
                                 return res.json();
                         }).then(res => {
-                                console.log(res);
+                                console.log("invice res = ",res);
+                                console.log("invice res price = ", res?.orderdetail[0].price );
+
                                 if (res == null) return
                                 setDetail(res);
                         });
                 },[])
         
-    return (
+    return ( 
+        <>
+
+        {detail &&
+
         <div className="min-h-screen w-full bg-[#FCF5EA] px-3 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8">
                 <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-lg">
 
@@ -115,16 +122,26 @@ function Invoice() {
                                         </div>
                                         <div className="rounded-xl bg-[#FCF5EA] p-4 text-center">
                                                 <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Invoice Value</p>
-                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">{(Math.floor((detail?.orderdetail?.price / 100) * (100 - detail?.orderdetail?.discount)) * (detail?.orderdetail?.quantity)) + (Math.floor((detail?.orderdetail?.price / 100) * (25))) + (Math.floor((detail?.orderdetail?.price / 100) * (15)))}</p>
+                                                {/* <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">{ detail &&  detail?.orderdetail[0]?.price }</p> */}
+                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base"> {
+                                                                                detail?.orderdetail?.reduce((acc, cur) => {
+                                                                                        return acc + (Math.floor((cur?.price / 100) * (100 - cur?.discount)) * (cur?.quantity))
+
+                                                                                }, 0)}
+                                                </p>
+
+                                                {/* <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">{(Math.floor((detail?.orderdetail?.price / 100) * (100 - detail?.orderdetail?.discount)) * (detail?.orderdetail?.quantity)) + (Math.floor((detail?.orderdetail?.price / 100) * (25))) + (Math.floor((detail?.orderdetail?.price / 100) * (15)))}</p> */}
                                         </div>
                                         <div className="rounded-xl bg-[#FCF5EA] p-4 text-center">
                                                 <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Payment</p>
-                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base">COD</p>
+                                                <p className="mt-1 text-sm font-semibold text-stone-800 sm:text-base uppercase">{ detail?.paymentStatus === "pending" ? "COD" : detail?.paymentStatus}</p>
                                         </div>
                                 </div>
                         </div>
                 </div>
         </div>
+        }
+        </>
 )
 }
 

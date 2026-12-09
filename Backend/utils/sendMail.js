@@ -40,7 +40,7 @@ const sendMail = async (to, subject, msg) => {
                         ...(isHtml ? { html: msg } : { text: msg }),
                 });
 
-                console.log("Mail sent:", info.messageId);
+                // console.log("Mail sent:", info.messageId);
                 return { success: true, messageId: info.messageId };
 
         } catch (error) {

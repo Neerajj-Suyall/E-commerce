@@ -17,27 +17,53 @@ const insertReview = (async (req, res) => {
 
               await sendMail(
                   `${req.body?.email}`,                                   // to
-                  "Thank You for Your Review ❤️ We Appreciate Your Feedback!",                        // subject
-                  `
-                  <div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; border: 1px solid #fde68a; border-radius: 12px; overflow: hidden;">
-                        <div style="background: #d97706; color: #ffffff; padding: 20px; text-align: center;">
-                              <h2 style="margin: 0;">Thank You for Your Review!</h2>
-                        </div>
+                  "Thank You for Your Valuable Feedback!",                        // subject
+                  `<div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #ffffff;">
 
-                        <div style="padding: 24px; color: #44403c;">
-                              <p style="font-size: 16px;">Hello <b>${req.body.username}</b>,</p>
+        <div style="background: #111827; padding: 25px; text-align: center;">
+            <h2 style="color: #ffffff; margin: 0;">
+                Thank You for Your Review! ⭐
+            </h2>
+        </div>
 
-                              <p>Thank you for taking the time to share your valuable feedback with us.</p>
+        <div style="padding: 25px; color: #374151;">
 
-                              <p>Your review means a lot to us and helps other customers make better shopping decisions.</p>
+            <h3 style="color: #111827;">
+                Hello ${username || "Valued Customer"}!
+            </h3>
 
-                              <p>We truly appreciate your support and look forward to serving you again!</p>
+            <p style="font-size: 15px; line-height: 1.7;">
+                Thank you for taking the time to share your experience with us.
+                We truly appreciate your valuable feedback.
+            </p>
 
-                              <p style="margin-top: 24px; font-size: 13px; color: #78716c;">
-                              Thank you for shopping with My Store.
-                              </p>
-                        </div>
-                  </div>` // msg
+            <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 18px; border-radius: 8px; text-align: center; margin: 20px 0;">
+                <h3 style="color: #92400e; margin: 0 0 10px;">
+                    Your Feedback Matters!
+                </h3>
+
+                <p style="margin: 0; color: #78350f; font-size: 14px;">
+                    Your rating and review help us improve our products
+                    and provide a better shopping experience.
+                </p>
+            </div>
+
+            <p style="font-size: 15px; line-height: 1.7;">
+                We are glad to have you as part of our shopping community.
+                We look forward to serving you again!
+            </p>
+
+            <p style="margin-top: 25px; font-size: 15px;">
+                Best Regards,<br/>
+                <strong>My Store Team</strong>
+            </p>
+        </div>
+
+        <div style="background: #f9fafb; padding: 15px; text-align: center; color: #6b7280; font-size: 12px;">
+            Thank you for shopping with us! ❤️
+        </div>
+
+    </div>` // msg
                   );
 
             res.status(200).json(offers).end()

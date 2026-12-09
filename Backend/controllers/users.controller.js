@@ -42,7 +42,7 @@ const login = async (req, res) => {
 
         // //mongodb
         // const result = await User.findOne(data, { _id: 1, name: 1, admin: 1 });
-         
+
         //   await sendMail(
         // `Neerajjsuyall1@gmail.com`,                                   // to
         // "Welcome to My E-Commerce Project 🎉 Registration successful",                        // subject
@@ -70,9 +70,9 @@ const login = async (req, res) => {
                 req.body.password,
                 result.password);
 
-         
 
-        
+
+
 
 
         console.log("login result", result);
@@ -87,7 +87,7 @@ const login = async (req, res) => {
         // console.log( result._id.toString());
         // console.log(result.name);
 
-       
+
 
 
 
@@ -170,9 +170,9 @@ const registration = async (req, res) => {
         // res.status(201).json(result).end();
 
         await sendMail(
-        `${req?.body?.email}`,                                   // to
-        "Welcome to My E-Commerce Project 🎉 Registration successful",                        // subject
-        `
+                `${req?.body?.email}`,                                   // to
+                "Welcome to My E-Commerce Project 🎉 Registration successful",                        // subject
+                `
                 <div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; border: 1px solid #fde68a; border-radius: 12px; overflow: hidden;">
                         <div style="background: #d97706; color: #ffffff; padding: 20px; text-align: center;">
                                 <h2 style="margin: 0;">Welcome to My Store</h2>
@@ -180,15 +180,76 @@ const registration = async (req, res) => {
                         <div style="padding: 24px; color: #44403c;">
                                 <p style="font-size: 16px;">Hello <b>${req?.body?.name}</b>,</p>
                                 <p>Your account has been created successfully. You can now log in and start shopping.</p>
-                                <p style="margin-top: 24px; font-size: 13px; color: #78716c;">
-                                        If you did not create this account, please ignore this email.
-                                </p>
+                                <p>We're happy to have you with us!</p>
                         </div>
                 </div>` // msg
         );
 
-        console.log("sendMail");
+        // console.log("sendMail");
         res.status(201).json(registerInfo).end();
+}
+
+const emailOtpSent = async (req, res) => {
+        console.log("emailOtpSent =", req.body.email)
+
+        let mailCheck = await User.findOne({ email: req.body.email });
+        console.log(mailCheck);
+
+        let otp = Math.floor((Math.random() *1000000)-1)
+        console.log("otp = ",otp)
+
+
+
+
+        if (mailCheck) {
+                console.log("Email already exists");
+        } else {
+
+                const mailStatus = await sendMail(
+                        `${req?.body?.email}`,                                   // to
+                        "Email Verification OTP 🔐 - My E-Commerce Project",                        // subject
+                        `<div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; border: 1px solid #fde68a; border-radius: 12px; overflow: hidden;">
+
+                        <div style="background: #d97706; color: #ffffff; padding: 20px; text-align: center;">
+                                <h2 style="margin: 0;">Verify Your Email</h2>
+                        </div>
+
+                        <div style="padding: 24px; color: #44403c;">
+                                <p style="font-size: 16px;">Hello <b>User</b>,</p>
+
+                                <p>Thank you for registering with My E-Commerce Project!</p>
+
+                                <p>To verify your email address and complete your registration, please use the OTP given below:</p>
+
+                                <div style="text-align: center; margin: 30px 0;">
+                                <span style="background: #fef3c7; color: #d97706; padding: 15px 30px; border-radius: 8px; font-size: 28px; font-weight: bold; letter-spacing: 8px;">
+                                        ${otp}
+                                </span>
+                                </div>
+
+                                <p style="text-align: center; font-size: 14px;">
+                                This OTP is valid for 10 minutes.
+                                </p>
+
+                                <p>Please do not share this OTP with anyone.</p>
+
+                                <p>If you did not request this verification, please ignore this email.</p>
+
+                                <p>Thank you,<br><b>My E-Commerce Team</b></p>
+                        </div>
+                        </div>` 
+                )// msg
+
+                console.log(mailStatus);
+                                
+
+
+        res.status(200).json({mailStatus})
+                                        //  console.log("Email does not exist");
+         }
+
+        
+
 }
 
 const handleAddress = async (req, res) => {
@@ -310,4 +371,4 @@ const logout = async (req, res) => {
 
 
 
-export { login, registration, handleAddress, handleAddressData, userName, userProfile, addressDefault, logout }
+export { login, registration, handleAddress, handleAddressData, userName, userProfile, addressDefault, logout, emailOtpSent }

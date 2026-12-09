@@ -24,6 +24,9 @@ const DetailSchema = mongoose.Schema({
                 default: false,
                 required: true
         },
+        images: {
+                type: [String],
+        }
 
 }, { _id: false })
 

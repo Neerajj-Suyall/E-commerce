@@ -27,7 +27,7 @@ function CartElement({
                                 {/* Image */}
                                 <div className="w-full shrink-0 overflow-hidden rounded-xl bg-[#FCF5EA] sm:w-40 md:w-48">
                                         <img
-                                                src={image.E3}
+                                                src={ittr?.product_details[0]?.images[0]}
                                                 alt={ittr?.product_details[0]?.name}
                                                 className="h-48 w-full object-cover sm:h-full sm:min-h-[10rem]"
                                         />
@@ -50,6 +50,7 @@ function CartElement({
                                                                         Stock {ittr?.product_details[0]?.stock}
                                                                 </span>
                                                         }
+                                                        
                                                         {(ittr?.product_details[0]?.stock < 1) &&
                                                                 <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700 sm:text-sm">
                                                                         Out of stock

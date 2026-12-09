@@ -253,7 +253,7 @@ function OrderCard({
 				{/* Image */}
 				<div className="w-full shrink-0 overflow-hidden rounded-xl bg-[#FCF5EA] md:w-48 lg:w-56">
 					<img
-						src={image.E3}
+						src={order?.orderdetail[0]?.images[0]}
 						alt=""
 						className="h-48 w-full object-cover sm:h-56 md:h-full md:min-h-[10rem]"
 					/>
@@ -262,7 +262,15 @@ function OrderCard({
 				{/* Product Info */}
 				<div className="flex flex-1 flex-col justify-between gap-3">
 					<div className="font-serif text-lg font-bold text-stone-800 sm:text-xl lg:text-2xl">
-						{order?.orderdetail[0]?.name}  {order?.product_details?.length < 1 && <div> + {order?.product_details?.length} </div>}
+						{order?.orderdetail[0]?.name} <br/>
+						{order?.orderdetail[1]?.name} <br/>
+						{order?.orderdetail[2]?.name} <br/>
+						{order?.orderdetail[3]?.name} <br/>
+						{order?.orderdetail[4]?.name}
+						  {order?.product_details?.length < 1 && <div> + {order?.product_details?.length}
+					</div>}
+
+
 					</div>
 
 					<div className="flex flex-col gap-2 text-sm text-stone-600 sm:text-base">
