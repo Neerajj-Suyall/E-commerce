@@ -12,19 +12,7 @@ try {
         process.exit()
 }
 
-const Otpmodel = mongoose.Schema({
-            otp: {
-        type: String,
-        required: true
-    },
 
-     ValidAt: {
-        type: Date,
-        default: Date.now,
-        expires: 300
-    },
-                                
-},{ timestamps: true });
 
 
 
@@ -36,12 +24,31 @@ const OtpSchema = mongoose.Schema({
                 trim: true
             },
 
-            registerotp:Otpmodel,
-            
-            resetPassword:Otpmodel,
+               otp: {
+        type: String,
+        required: true
+    },
+    attempts: {
+            type: Number,
+            default: 0
+        },
+     maxAttempts: {
+            type: Number,
+            default: 5
+        },
+
+     ValidAt: {
+        type: Date,
+        default: Date.now,
+        expires: 450
+    },  
+
+   
+
+
 
                                 
-}, {_id:false})      
+}, {  timestamps: true })      
 
 const Otp = mongoose.model("otp", OtpSchema);
 

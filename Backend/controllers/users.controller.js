@@ -2,6 +2,7 @@ import User from "../models/users.model.js";
 import Orderlists from "../models/orders.model.js";
 import cartsdb from "../models/carts.model.js";
 import { gernateToken } from "../middleware/auth.middleware.js"
+import Otp from "../models/otp.model.js";
 import { authadminLogin, gernateadminToken } from "../middleware/adminAuth.middleware.js"
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
@@ -148,7 +149,7 @@ const registration = async (req, res) => {
                 name: req.body.name,
                 phoneNo: req.body.phoneNo,
                 dateofBirth: req.body.dateofBirth,
-                email: req.body.email,
+                // email: req.body.email,
                 password: hashedPassword,
                 address: [],
                 defaultAddress: {},
@@ -160,7 +161,10 @@ const registration = async (req, res) => {
 
 
 
-        const result = await User.create(data);
+        const result = await User.findOneAndUpdate({
+                email:req.body.email, emailVerify:true},
+                {$set:data}
+        );
 
         if (result._id != null) {
                 // await Orderlists.insertOne({ userid: result._id })
@@ -185,24 +189,57 @@ const registration = async (req, res) => {
                 </div>` // msg
         );
 
+
+
+         const payload = {
+                email: req.body.email,
+                name: result.name,
+                id: result._id.toString()
+        }
+
+        const token = gernateToken(payload);
+        // console.log(token);
+
+        // loginInfo.data = result;
+        // res.status(200).cookie("userauth", token, {
+        //         httpOnly: true,
+        //         sameSite: "none",
+        //         secure: true,
+        // }).json([loginInfo]).end();
+
+
+
         // console.log("sendMail");
-        res.status(201).json(registerInfo).end();
+        res.status(201).cookie("userauth", token, {
+                httpOnly: true,
+                sameSite: "none",
+                secure: true,
+        }).json(registerInfo).end();
 }
 
 const emailOtpSent = async (req, res) => {
         console.log("emailOtpSent =", req.body.email)
 
         let mailCheck = await User.findOne({ email: req.body.email });
-        console.log(mailCheck);
-
-        let otp = Math.floor((Math.random() *1000000)-1)
-        console.log("otp = ",otp)
+        console.log("mailCheck = ",mailCheck );
 
 
+        const otphistory = await Otp.findOne({ email: req.body.email });
+
+       let otp = Math.floor(100000 + Math.random() * 900000);
+        console.log("otp = ", otp)
+
+        const hashedOtp = await bcrypt.hash(String(otp), 10);
 
 
-        if (mailCheck) {
+
+
+        if (mailCheck !== null ||  mailCheck?.email ===  req.body?.email.trim() || otphistory?.email ===  req.body?.email.trim() ) {
                 console.log("Email already exists");
+                return res.status(409).json({
+                        mailStatus: false,
+                        message: "Email already exists"
+                });
         } else {
 
                 const mailStatus = await sendMail(
@@ -237,19 +274,112 @@ const emailOtpSent = async (req, res) => {
 
                                 <p>Thank you,<br><b>My E-Commerce Team</b></p>
                         </div>
-                        </div>` 
+                        </div>`
                 )// msg
 
                 console.log(mailStatus);
-                                
+
+                const otpdb = await Otp.create({
+                        email: req.body.email,
+                        otp: hashedOtp
+                        });
 
 
-        res.status(200).json({mailStatus})
-                                        //  console.log("Email does not exist");
-         }
 
-        
 
+
+                return res.status(200).json({ mailStatus })
+                //  console.log("Email does not exist");
+        }
+
+
+
+
+
+
+}
+
+const otpCheck = async (req, res) => {
+        try {
+                const { email, otp } = req.body;
+                const userOtp = await Otp.findOne({
+                        email: email.toLowerCase().trim()
+                });
+                console.log("userOtp = ",userOtp);
+                if (!userOtp) {
+                        return res.status(400).json({
+                                success: false,
+                                message: "OTP expired or not found"
+                        });
+                }
+
+
+                 const usermail = await User.findOne({
+                        email: email.toLowerCase().trim()
+
+                });
+                console.log("usermail = ",usermail);
+                if (usermail) {
+                        return res.status(400).json({
+                                success: false,
+                                message: "User already verified"
+                        });
+                }
+
+
+                // Check attempt limit
+                console.log("userOtp = ",userOtp);
+                
+                // console.log("userOtp.attempts >= userOtp.maxAttempts = ", userOtp.attempts >= userOtp.maxAttempts)
+                if (userOtp.attempts >= userOtp.maxAttempts) {
+                        await Otp.deleteOne({ _id: userOtp._id });
+
+                        return res.status(429).json({
+                                success: false,
+                                message: "Maximum OTP attempts exceeded"
+                        });
+                }
+                // Check OTP
+                console.log("be", await bcrypt.compare(  otp, userOtp.otp) !== true);
+                
+                if (await bcrypt.compare(  otp, userOtp.otp) !== true) {
+
+                        userOtp.attempts += 1;
+                        await userOtp.save();
+
+                        return res.status(400).json({
+                                success: false,
+                                message: "Invalid OTP",
+                                remainingAttempts:
+                                        userOtp.maxAttempts - userOtp.attempts
+                        });
+                }
+
+                // OTP successfully verified
+                // await Otp.findOneAndUpdate({   email: email.toLowerCase().trim() },{ 
+                //         $set: {
+                //                 attempts : userOtp.attempts + 1 
+                //         } 
+                //         });
+
+                await User.create({
+                         email: email.toLowerCase().trim() ,
+                         emailVerify: true,
+                })
+
+
+
+                return res.status(200).json({
+                        success: true,
+                        message: "OTP verified successfully"
+                });
+
+        } catch (error) {
+                return res.status(500).json({
+                        success: false,
+                        message: error.message
+                });
+        }
 }
 
 const handleAddress = async (req, res) => {
@@ -371,4 +501,4 @@ const logout = async (req, res) => {
 
 
 
-export { login, registration, handleAddress, handleAddressData, userName, userProfile, addressDefault, logout, emailOtpSent }
+export { login, registration, handleAddress, handleAddressData, userName, userProfile, addressDefault, logout, emailOtpSent, otpCheck }

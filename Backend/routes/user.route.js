@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { login, registration, handleAddress, handleAddressData, userName, userProfile, addressDefault, logout, emailOtpSent  } from "../controllers/users.controller.js";
+import { login, registration, handleAddress, handleAddressData, userName, userProfile, addressDefault, logout, emailOtpSent, otpCheck  } from "../controllers/users.controller.js";
 import { authLogin } from "../middleware/auth.middleware.js";
 
 
@@ -9,6 +9,7 @@ const router = Router();
         router.post("/login",  login)
         router.post("/logout",  logout)
         router.post("/emailVerify",  emailOtpSent)
+        router.post("/otp",  otpCheck)
         router.get("/header/name", authLogin, userName)
         router.get("/profile", authLogin, userProfile)          
         router.post("/setDefault", authLogin, addressDefault)          

@@ -33,7 +33,7 @@ const AddressSchema = mongoose.Schema({
 const UserSchema = mongoose.Schema({
         name: String,
         phoneNo: {
-                        type: Number,
+                        type: String,
                         maxlength: 10,
                         minlength: 8,
                 },
@@ -44,10 +44,13 @@ const UserSchema = mongoose.Schema({
                         type: String,
                         max:20,
                         min: 8,
-                },     
+                }, 
+        emailVerify:{type:Boolean,
+                default:false
+        },    
         address: [AddressSchema],
         defaultAddress: AddressSchema,
-})
+},{  timestamps: true })
 
 const User = mongoose.model("users", UserSchema);
 
