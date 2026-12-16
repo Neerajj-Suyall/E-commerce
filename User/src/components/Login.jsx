@@ -29,12 +29,12 @@ function Login() {
                                 }),
                                 credentials: "include"
                         }).then(res => {
-                                // console.log(res);
+                                console.log(res);
                                 // return res;
                                 return res.json();
                         }).then(res => {
-                                // console.log(res);
-                                // console.log(res[0].success);
+                                console.log("login res",res);
+                                console.log(res[0].success);
 
                                 if (res[0].success === true) {
                                         if (res) {

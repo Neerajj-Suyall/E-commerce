@@ -71,11 +71,6 @@ const login = async (req, res) => {
                 req.body.password,
                 result.password);
 
-
-
-
-
-
         console.log("login result", result);
         console.log("isMatch", isMatch);
 
