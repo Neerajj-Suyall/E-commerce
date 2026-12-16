@@ -20,10 +20,10 @@ import "react-toastify/dist/ReactToastify.css";
 
 
 function App() {
-        const cartRedux = useSelector((state) => state.notification, shallowEqual);
+        // const cartRedux = useSelector((state) => state.notification, shallowEqual);
 
         const dispatch = useDispatch();
-        const [username, setUsername] = useState(null);
+        const [username, setUsername] = useState("neer");
 
         ; (() => {
                 fetch(`${constant.domain}/cart/items`, {
