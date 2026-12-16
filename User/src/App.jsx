@@ -30,6 +30,8 @@ function App() {
                         method: "GET",
                         credentials: "include"
                 }).then(res => {
+                        console.log("cart response =",res);
+                        
                         return res.json();
                 }).then(res => {
 
@@ -48,6 +50,7 @@ function App() {
                         method: "GET",
                         credentials: "include"
                 }).then(res => {
+                          console.log("user name response =",res);
                         return res.json();
                 }).then(res => {
                         console.log("res[0].length = ", res[0].length);

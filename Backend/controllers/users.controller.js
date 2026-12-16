@@ -447,20 +447,62 @@ const handleAddressData = async (req, res) => {
 
         res.json(a).end();
 }
-
 const userName = async (req, res) => {
-        let id = req.authData?.id;
-        if (id === undefined || id === null) {
-                res.status(404).end();
-                return
+    try {
+        const userId = req.authData?.id;
+
+        // Check authentication
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized: User ID not found"
+            });
         }
 
-        let a = await User.find({ _id: id }, { _id: 0, name: 1 })
-        // console.log("userName",a);
+        // Find user by ID
+        const user = await User.findById(
+            userId,
+            { _id: 0, name: 1 }
+        ).lean();
 
-        res.status(200).json(a).end();
-        return;
-}
+        // Check if user exists
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        // Success response
+        return res.status(200).json({
+            success: true,
+            message: "Username fetched successfully",
+            data: user
+        });
+
+    } catch (error) {
+        console.error("User Name API Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch username"
+        });
+    }
+};
+
+// const userName = async (req, res) => {
+//         let id = req.authData?.id;
+//         if (id === undefined || id === null) {
+//                 res.status(404).end();
+//                 return
+//         }
+
+//         let a = await User.find({ _id: id }, { _id: 0, name: 1 })
+//         // console.log("userName",a);
+
+//         res.status(200).json(a).end();
+//         return;
+// }
 
 const userProfile = async (req, res) => {
         let id = await req.authData.id
