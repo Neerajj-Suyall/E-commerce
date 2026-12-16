@@ -50,6 +50,8 @@ function App() {
                 }).then(res => {
                         return res.json();
                 }).then(res => {
+                        console.log("res[0].length = ", res[0].length);
+                        
                         if (res[0].length < 1) return
                         setUsername(res[0].name)
                         toast.success("Log in sucessfully ");
