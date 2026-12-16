@@ -103,7 +103,7 @@ const login = async (req, res) => {
         const token = gernateToken(payload);
         console.log(token);
 
-        loginInfo.data = result;
+        // loginInfo.data = result;
         res.status(200).cookie("userauth", token, {
                 httpOnly: true,
                 sameSite: "none",
