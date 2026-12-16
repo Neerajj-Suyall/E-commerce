@@ -23,7 +23,7 @@ function App() {
         // const cartRedux = useSelector((state) => state.notification, shallowEqual);
 
         const dispatch = useDispatch();
-        const [username, setUsername] = useState("neer");
+        const [username, setUsername] = useState(null);
 
         ; (() => {
                 fetch(`${constant.domain}/cart/items`, {

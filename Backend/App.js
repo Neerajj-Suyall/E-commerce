@@ -14,6 +14,7 @@ const app = express();
 const alloworigin = [
         'http://localhost:5173',
         'http://localhost:5174',
+        'http://72.60.102.6',
 ];
 
 
