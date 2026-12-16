@@ -3,15 +3,45 @@ import productdb from "../models/products.model.js"
 import mongoose from "mongoose";
 
 //id aur quantity
-const cartProduct = async (req, res) => {
-       // console.log("cartProduct");
-       let id = req.authData.id   
-       const cart = await cartsdb.find({ userid: id })
-       let data = (cart.length >= 1) ? cart[0].cartData : null;
-       // console.log("data", data);
+// const cartProduct = async (req, res) => {
+//        // console.log("cartProduct");
+//        let id = req.authData.id   
+//        const cart = await cartsdb.find({ userid: id })
+//        let data = (cart.length >= 1) ? cart[0].cartData : null;
+//        // console.log("data", data);
 
-       res.status(200).json(data).end()
-}
+//        res.status(200).json(data).end()
+// }
+const cartProduct = async (req, res) => {
+    try {
+        const userId = req.authData.id;
+
+        const cart = await cartsdb.findOne({ userid: userId });
+
+        if (!cart) {
+            return res.status(200).json({
+                success: true,
+                message: "Cart is empty",
+                data: []
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Cart fetched successfully",
+            data: cart.cartData || []
+        });
+
+    } catch (error) {
+        console.error("Cart Product Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch cart",
+            error: error.message
+        });
+    }
+};
 
 // //id aur quantity kai sath product ka detail
 const handleCartData = async (req, res) => {
