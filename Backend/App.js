@@ -14,18 +14,19 @@ const app = express();
 const alloworigin = [
         'http://localhost:5173',
         'http://localhost:5174',
-        'http://72.60.102.6',
+        'http://72.60.102.6:5174',
+        'http://72.60.102.6:5173',
 ];
 
 
 app.use(cors({
         origin: (origin, callback) => {
                 callback(null, true)
-                // if (alloworigin.includes(origin)) {
-                //         callback(null, true)
-                // } else {
-                //         throw new Error("cors error")
-                // }
+                if (alloworigin.includes(origin)) {
+                        callback(null, true)
+                } else {
+                        throw new Error("cors error")
+                }
         },
         credentials: true
 }
