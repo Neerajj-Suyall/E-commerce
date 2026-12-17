@@ -3,9 +3,13 @@ import jwt from "jsonwebtoken";
 const key = "sdflkjds";
 
 const authLogin = (req, res, next) => {
+    console.log("middle ware cookio = ", req.cookies);
     console.log("middle ware = ", req.headers);
+    console.log("middle ware auth = ", req.headers.authorization);
     
-    const authToken = req?.cookies?.userauth || req?.headers?.authorization  || null ;
+    // const authToken = req?.cookies?.userauth || req?.headers?.authorization  || null ;
+    const authToken = req?.cookie?.userauth || req?.headers?.authorization  || null ;
+
 
      if (!authToken || !authToken.startsWith("Bearer ")) {
         return res.status(401).json({
