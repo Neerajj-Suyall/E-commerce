@@ -22,10 +22,10 @@ const alloworigin = [
 app.use(cors({
         origin: (origin, callback) => {
                 // callback(null, true)
-                if (alloworigin.includes(origin)) {
+                if (!origin ||  alloworigin.includes(origin)) {
                         callback(null, true)
                 } else {
-                        throw new Error("cors error")
+                       callback(new Error('CORS error: Origin not allowed'));
                 }
         },
         credentials: true
