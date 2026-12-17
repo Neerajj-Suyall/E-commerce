@@ -32,8 +32,8 @@ function App() {
                 }).then(res => {
                         console.log("cart response =",res);
                         
-                        return res.json();
-                        console.log("cart response =",res);
+                        res.json();
+                        
 
                 }).then(res => {
                         console.log("cart response2 =",res);
@@ -55,7 +55,7 @@ function App() {
                         credentials: "include"
                 }).then(res => {
                           console.log("user name response =",res);
-                        return res.json();
+                         res.json();
                 }).then(res => {
                           console.log("user name response2 =",res);
 
