@@ -21,7 +21,7 @@ const alloworigin = [
 
 app.use(cors({
         origin: (origin, callback) => {
-                callback(null, true)
+                // callback(null, true)
                 if (alloworigin.includes(origin)) {
                         callback(null, true)
                 } else {

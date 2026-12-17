@@ -33,34 +33,7 @@ const login = async (req, res) => {
                 res.json(loginError).end()
                 return
         }
-
-
-        // const data = {
-        //         email: req.body.email,
-        //         password: req.body.password,
-        // }
-
-
-        // //mongodb
-        // const result = await User.findOne(data, { _id: 1, name: 1, admin: 1 });
-
-        //   await sendMail(
-        // `Neerajjsuyall1@gmail.com`,                                   // to
-        // "Welcome to My E-Commerce Project 🎉 Registration successful",                        // subject
-        // `
-        //         <div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; border: 1px solid #fde68a; border-radius: 12px; overflow: hidden;">
-        //                 <div style="background: #d97706; color: #ffffff; padding: 20px; text-align: center;">
-        //                         <h2 style="margin: 0;">Welcome to My Store</h2>
-        //                 </div>
-        //                 <div style="padding: 24px; color: #44403c;">
-        //                         <p style="font-size: 16px;">Hello <b>champa</b>,</p>
-        //                         <p>Your account has been created successfully. You can now log in and start shopping.</p>
-        //                         <p style="margin-top: 24px; font-size: 13px; color: #78716c;">
-        //                                 If you did not create this account, please ignore this email.
-        //                         </p>
-        //                 </div>
-        //         </div>` // msg
-        // );       
+     
 
         let password = req.body.password;
 
@@ -80,14 +53,6 @@ const login = async (req, res) => {
                 return;
         }
         console.log("req.body = ", result?.admin == true);
-        // console.log( result._id.toString());
-        // console.log(result.name);
-
-
-
-
-
-
 
         const payload = {
                 // email: req.body.email
