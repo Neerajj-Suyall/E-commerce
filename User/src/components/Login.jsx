@@ -40,6 +40,8 @@ function Login() {
                                         if (res) {
                                                 // alert("login sucessfully")
                                                 // dispatch(userNotification("Login Successfully"))
+                                                // Set cookie
+    document.cookie = `userauth=${res?.token}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
                                                 toast.success("Log in sucessfully ");
                                                 // dispatch(autoKillNotification("Login Successfully"))
                                                 navigate("/App/Home");

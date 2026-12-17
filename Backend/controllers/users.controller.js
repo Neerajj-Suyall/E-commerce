@@ -63,9 +63,11 @@ const login = async (req, res) => {
         const token = gernateToken(payload);
         console.log(token);
 
-        loginInfo.data =  
-                {name : await result.name , 
-                admin: await result.admin } ;
+        loginInfo.data =  {
+                name : result.name , 
+                admin: result.admin ,
+                token
+        };
                 
         res.status(200).cookie("userauth", token, {
                 httpOnly: true,
