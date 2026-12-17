@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 const key = "sdflkjds";
 
 const authLogin = (req, res, next) => {
-    const authToken = req.cookies.userauth || req.headers.authorization || null ;
+    const authToken = req.cookies.userauth || req.headers.Authorization || null ;
 
      if (!authToken || !authToken.startsWith("Bearer ")) {
         return res.status(401).json({
