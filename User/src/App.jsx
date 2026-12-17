@@ -53,10 +53,10 @@ function App() {
         useEffect(() => {
                 fetch(`${constant.domain}/user/header/name`, {
                         method: "GET",
-//                           headers: {
-//         "Content-Type": "application/json",
-//         "Authorization": `Bearer ${token}`
-//     },
+                          headers: {
+        "Content-Type": "application/json",
+        // "Authorization": `Bearer ${token}`
+    },
                  credentials: "include"
                 }).then(res => {
                           console.log("user name response =",res);
