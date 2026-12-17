@@ -70,7 +70,8 @@ const login = async (req, res) => {
         res.status(200).cookie("userauth", token, {
                 httpOnly: true,
                 sameSite: "none",
-                secure: true,
+                secure: false,
+                // secure: true,
         }).json([loginInfo]).end();
 }
 
