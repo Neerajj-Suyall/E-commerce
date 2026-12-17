@@ -25,6 +25,7 @@ function App() {
 
         const dispatch = useDispatch();
         const [username, setUsername] = useState(null);
+        
 
         ; (() => {
                 fetch(`${constant.domain}/cart/items`, {
@@ -51,11 +52,12 @@ function App() {
         })();
 
         useEffect(() => {
+                const token = document.cookie.split("userauth=")[1]?.split(";")[0];
                 fetch(`${constant.domain}/user/header/name`, {
                         method: "GET",
                           headers: {
         "Content-Type": "application/json",
-        // "Authorization": `Bearer ${token}`
+        "Authorization": `Bearer ${token}`
     },
                  credentials: "include"
                 }).then(res => {
