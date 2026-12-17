@@ -61,10 +61,11 @@ function App() {
                         },
                         credentials: "include"
                 }).then(res => {
-                        console.log("user name response =", res);
+                        // console.log("user name response =", res);
                         res.json();
                 }).then(res => {
                         console.log("user name response2 =", res);
+                        console.log("user name response2 =", token);
 
                         // if (res[0].length < 1) return
                         setUsername(res.data.name)
