@@ -64,9 +64,7 @@ function App() {
                 }).then(res => {
                           console.log("user name response2 =",res);
 
-                        console.log("res[0].length = ", res[0].length);
-                        
-                        if (res[0].length < 1) return
+                        // if (res[0].length < 1) return
                         setUsername(res.data.name)
                         toast.success("Log in sucessfully ");
                         return
