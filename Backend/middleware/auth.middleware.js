@@ -5,7 +5,7 @@ const key = "sdflkjds";
 const authLogin = (req, res, next) => {
     console.log("middle ware = ", req.headers);
     
-    const authToken = req.cookies.userauth || req.headers.Authorization || null ;
+    const authToken = req?.cookies?.userauth || req?.headers?.Authorization || null ;
 
      if (!authToken || !authToken.startsWith("Bearer ")) {
         return res.status(401).json({
