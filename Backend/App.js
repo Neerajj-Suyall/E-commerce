@@ -28,7 +28,8 @@ app.use(cors({
                        callback(new Error('CORS error: Origin not allowed'));
                 }
         },
-        credentials: true
+        credentials: true,
+         allowedHeaders: ["Content-Type", "Authorization"]
 }
 ));
 // app.use((req, res, next) => { {

@@ -19,6 +19,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 
 
+
 function App() {
         // const cartRedux = useSelector((state) => state.notification, shallowEqual);
 
@@ -52,7 +53,11 @@ function App() {
         useEffect(() => {
                 fetch(`${constant.domain}/user/header/name`, {
                         method: "GET",
-                        credentials: "include"
+//                           headers: {
+//         "Content-Type": "application/json",
+//         "Authorization": `Bearer ${token}`
+//     },
+                 credentials: "include"
                 }).then(res => {
                           console.log("user name response =",res);
                          res.json();
@@ -62,7 +67,7 @@ function App() {
                         console.log("res[0].length = ", res[0].length);
                         
                         if (res[0].length < 1) return
-                        setUsername(res[0].name)
+                        setUsername(res.data.name)
                         toast.success("Log in sucessfully ");
                         return
                 });

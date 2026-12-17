@@ -3,16 +3,33 @@ import jwt from "jsonwebtoken";
 const key = "sdflkjds";
 
 const authLogin = (req, res, next) => {
-    const authToken = req.cookies.userauth || null;
-    // console.log(req.cookies );
-    
-    if(authToken === null){
-        console.log("null in auth middleware");
-        
-        res.end(); return;
+    const authToken = req.cookies.userauth || req.headers.authorization || null ;
+
+     if (!authToken || !authToken.startsWith("Bearer ")) {
+        return res.status(401).json({
+            success: false,
+            message: "Authorization token missing"
+        }).end();
     }
 
-    jwt.verify(authToken, key, (err, payload) => {
+    const token = authToken.split(" ")[1];
+
+    if (!token) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid token"
+        });
+    }    
+
+    // console.log(req.cookies );
+    
+    // if(authToken === null){
+    //     console.log("null in auth middleware");
+        
+    //     res.end(); return;
+    // }
+
+    jwt.verify(token, key, (err, payload) => {
         if(err !== null){
             res.end(); return;
         }
