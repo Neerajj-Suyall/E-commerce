@@ -33,7 +33,11 @@ function App() {
                         console.log("cart response =",res);
                         
                         return res.json();
+                        console.log("cart response =",res);
+
                 }).then(res => {
+                        console.log("cart response2 =",res);
+
 
                         if (res == null || res.length < 1) return
                         let temp = res.map(val => { return { ...val, status: true } })
@@ -53,6 +57,8 @@ function App() {
                           console.log("user name response =",res);
                         return res.json();
                 }).then(res => {
+                          console.log("user name response2 =",res);
+
                         console.log("res[0].length = ", res[0].length);
                         
                         if (res[0].length < 1) return
