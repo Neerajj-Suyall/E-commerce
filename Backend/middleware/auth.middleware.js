@@ -4,6 +4,7 @@ const key = "sdflkjds";
 
 const authLogin = (req, res, next) => {
     console.log("middle ware cookio = ", req.cookies);
+    console.log("middle ware cookio userauth = ", req.cookies.userauth);
     console.log("middle ware = ", req.headers);
     console.log("middle ware auth = ", req.headers.authorization);
     
