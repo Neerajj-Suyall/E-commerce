@@ -71,8 +71,8 @@ const login = async (req, res) => {
         // res.status(200).json([loginInfo]).end();
                 
         res.status(200).cookie("userauth", token, {
-                httpOnly: true,
-                sameSite: "none",
+                // httpOnly: true,
+                // sameSite: "none",
                 // secure: true,
                 path: "/",
                 maxAge: 24 * 60 * 60 * 1000, // 1 day
