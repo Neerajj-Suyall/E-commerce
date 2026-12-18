@@ -66,15 +66,15 @@ const login = async (req, res) => {
         loginInfo.data =  {
                 name : result.name , 
                 admin: result.admin ,
-                token
+                // token
         };
-        res.status(200).json([loginInfo]).end();
+        // res.status(200).json([loginInfo]).end();
                 
-        // res.status(200).cookie("userauth", token, {
-        //         httpOnly: true,
-        //         sameSite: "none",
-        //         secure: true,
-        // }).json([loginInfo]).end();
+        res.status(200).cookie("userauth", token, {
+                httpOnly: true,
+                sameSite: "none",
+                secure: true,
+        }).json([loginInfo]).end();
 }
 
 const registration = async (req, res) => {
