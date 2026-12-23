@@ -10,7 +10,7 @@ const router = Router();
         router.post("/logout",  logout)
         router.post("/emailVerify",  emailOtpSent)
         router.post("/otp",  otpCheck)
-        router.get("/header/name",  userName)
+        router.get("/header/name", authLogin,  userName)
         router.get("/profile", authLogin, userProfile)          
         router.post("/setDefault", authLogin, addressDefault)          
         router.post("/registration", registration)
