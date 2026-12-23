@@ -3,40 +3,26 @@ import jwt from "jsonwebtoken";
 const key = "sdflkjds";
 
 const authLogin = (req, res, next) => {
-    console.log("middle ware cookio = ", req.cookies);
-    console.log("middle ware cookio userauth = ", req.cookies.userauth);
-    console.log("middle ware = ", req.headers);
-    console.log("middle ware auth = ", req.headers.cookie);
+    // console.log("middle ware cookio = ", req.cookies);
+    // console.log("middle ware cookio userauth = ", req.cookies.userauth);
+    // console.log("middle ware = ", req.headers);
+    // console.log("middle ware auth = ", req.headers.cookie);
     
     // const authToken = req?.cookies?.userauth || req?.headers?.authorization  || null ;
     const authToken = req?.cookies?.userauth || req?.headers?.cookie  || null ;
+
+    console.log("middle authToken = ", authToken);
     
 
-     if (!authToken || !authToken.startsWith("Bearer ")) {
+     if (!authToken ) {
         return res.status(401).json({
             success: false,
             message: "Authorization token missing"
         }).end();
     }
 
-    const token = authToken.split(" ")[1];
-
-    if (!token) {
-        return res.status(401).json({
-            success: false,
-            message: "Invalid token"
-        });
-    }    
-
-    // console.log(req.cookies );
-    
-    // if(authToken === null){
-    //     console.log("null in auth middleware");
-        
-    //     res.end(); return;
-    // }
-
-    jwt.verify(token, key, (err, payload) => {
+   
+    jwt.verify(authToken, key, (err, payload) => {
         if(err !== null){
             res.end(); return;
         }
