@@ -52,12 +52,10 @@ function App() {
         })();
 
         useEffect(() => {
-                const token = document.cookie.split("userauth=")[1]?.split(";")[0];
                 fetch(`${constant.domain}/user/header/name`, {
                         method: "GET",
                         headers: {
                                 "Content-Type": "application/json",
-                                "Authorization": `Bearer ${token}`
                         },
                         credentials: "include"
                 }).then(res => {
@@ -65,9 +63,7 @@ function App() {
                        return  res.json();
                 }).then(res => {
                         console.log("user name response2 =", res);
-                        // console.log("user name response2 =", token);
-
-                        // if (res[0].length < 1) return
+                        
                         setUsername(res.data.name)
                         toast.success("Log in sucessfully ");
                         return
