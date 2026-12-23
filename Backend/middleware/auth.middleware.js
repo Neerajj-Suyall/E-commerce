@@ -3,39 +3,58 @@ import jwt from "jsonwebtoken";
 const key = "sdflkjds";
 
 const authLogin = (req, res, next) => {
-    // console.log("middle ware cookio = ", req.cookies);
-    // console.log("middle ware cookio userauth = ", req.cookies.userauth);
-    // console.log("middle ware = ", req.headers);
-    // console.log("middle ware auth = ", req.headers.cookie);
-    
-    // const authToken = req?.cookies?.userauth || req?.headers?.authorization  || null ;
-    const authToken = req?.cookies?.userauth || req?.headers?.cookie  || null ;
 
-    console.log("middle authToken = ", authToken);
-    
+    try {
+        const authToken = req?.cookies?.userauth || req?.headers?.cookie || null;
 
-     if (!authToken ) {
-        return res.status(401).json({
-            success: false,
-            message: "Authorization token missing"
-        }).end();
-    }
+        console.log("middle authToken = ", authToken);
+        console.log("middle authToken codition  = ", !authToken);
 
-   
-    jwt.verify(authToken, key, (err, payload) => {
-        if(err !== null){
-            res.end(); return;
+
+        if (!authToken) {
+            return res.status(401).json({
+                success: false,
+                message: "Authorization token missing"
+            }).end();
         }
 
-        req.authData = payload  
-        next();
-    })
+
+        jwt.verify(authToken, key, (err, payload) => {
+            if (err) {
+                console.log("JWT Verification Error:", err.message);
+
+                return res.status(401).json({
+                    success: false,
+                    message: err.name === "TokenExpiredError"
+                        ? "Authorization token expired"
+                        : "Invalid authorization token"
+                });
+            }
+             if (!payload) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Invalid token payload"
+                });
+            }
+
+            req.authData = payload
+            next();
+        });
+    } catch (error) {
+        console.log("Auth Middleware Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+            error: error.message
+        });
+    }
 }
 
-const gernateToken = (payload) => {    
-    const token = jwt.sign(payload, key , {expiresIn: '200m'});
+const gernateToken = (payload) => {
+    const token = jwt.sign(payload, key, { expiresIn: '200m' });
     return token;
 }
 
 
-export {authLogin, gernateToken};
+export { authLogin, gernateToken };
