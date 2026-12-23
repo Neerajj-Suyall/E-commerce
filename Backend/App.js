@@ -11,8 +11,16 @@ configDotenv();
 const PORT = process.env.PORT || 3000;
 const app = express();
 app.use(cors({
-    origin: "*"
+    origin: [
+        'http://localhost:5173',
+        'http://localhost:5174',
+        'http://72.60.102.6:5174',
+        'http://72.60.102.6:5173'
+    ],
+    credentials: true
 }));
+
+
 // const alloworigin = [
 //         'http://localhost:5173',
 //         'http://localhost:5174',
