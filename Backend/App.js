@@ -10,8 +10,9 @@ import indexRoute from './routes/index.route.js';
 configDotenv();
 const PORT = process.env.PORT || 3000;
 const app = express();
-app.use(cors())
-
+app.use(cors({
+    origin: "*"
+}));
 // const alloworigin = [
 //         'http://localhost:5173',
 //         'http://localhost:5174',
