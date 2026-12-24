@@ -15,7 +15,9 @@ app.use(cors({
         'http://localhost:5173',
         'http://localhost:5174',
         'http://72.60.102.6:5174',
-        'http://72.60.102.6:5173'
+        'http://72.60.102.6:5173',
+        'https://www.golivenow.in',
+        'https://admin.golivenow.in'
     ],
     credentials: true
 }));
