@@ -94,11 +94,27 @@ const Adminlogin = async (req, res) => {
 
         loginInfo.data = result;
         res.status(200).cookie("adminauth", token, {
+              httpOnly: true,
+                // sameSite: "none",
+                // secure: true,
+                path: "/",
+                maxAge: 24 * 60 * 60 * 1000, // 1 day
+        }).json([loginInfo]).end();
+        return
+
+        res.status(200).cookie("adminauth", token, {
                 httpOnly: true,
                 sameSite: "none",
                 secure: true,
         }).json([loginInfo]).end();
-        return
+
+         res.status(200).cookie("userauth", token, {
+                httpOnly: true,
+                // sameSite: "none",
+                // secure: true,
+                path: "/",
+                maxAge: 24 * 60 * 60 * 1000, // 1 day
+        }).json([loginInfo]).end();
 }
 
 
