@@ -52,7 +52,7 @@ function Card({
 
                         {/* Buttons */}
                         <div className="grid grid-cols-1 gap-2 p-3 pt-0 sm:grid-cols-2 sm:gap-3 sm:p-4 sm:pt-0">
-                                {(ittr?._id !== true) &&
+                                {(cart?._id !== true) &&
                                         <button
                                                 className="rounded-lg border-2 border-amber-600 px-3 py-2 text-sm font-semibold text-amber-700 transition-all duration-200 hover:bg-amber-600 hover:text-white active:scale-95"
                                                 id="addCart"
@@ -60,7 +60,7 @@ function Card({
                                                 Add to cart
                                         </button>
                                 }
-                                {(ittr?._id === true) &&
+                                {(cart?._id === true) &&
                                         <button
                                                 className="rounded-lg border-2 border-green-500 bg-green-50 px-3 py-2 text-sm font-semibold text-green-700 transition-all duration-200 hover:border-red-500 hover:bg-red-500 hover:text-white active:scale-95"
                                                 id="removeCart"

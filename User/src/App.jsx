@@ -32,17 +32,17 @@ function App() {
                         method: "GET",
                         credentials: "include"
                 }).then(res => {
-                        console.log("cart response =", res);
+                        // console.log("cart response =", res);
                         return  res.json();
                 }).then(res => {
-                        console.log("cart response2 =", res);
-                        console.log("cart response data =", res.data);
+                        // console.log("cart response2 =", res);
+                        // console.log("cart response data =", res.data);
                         if (res == null || res.length < 1) return
                         // let temp = res.map(val => { return { ...val, status: true } })
                         dispatch(cartValue(res.data))
-                        console.log("temp= ", temp)
+                        // console.log("temp= ", temp)
                         // toast.success(temp);
-                        console.log("app.js = ", res);
+                        // console.log("app.js = ", res);
                 });
         })();
 
