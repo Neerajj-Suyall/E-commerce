@@ -97,11 +97,7 @@ function Booking() {
                 if (selectedAddress == null) return
 
                 let productBuy = [{
-<<<<<<< HEAD
                         productid: product._id, 
-=======
-                        productid: id._id, 
->>>>>>> 0225017b0b77bd463226161912f27bc8925af1f4
                         quantity: quantity
                 }];
 
