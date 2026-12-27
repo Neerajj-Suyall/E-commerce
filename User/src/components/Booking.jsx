@@ -97,21 +97,16 @@ function Booking() {
                 if (selectedAddress == null) return
 
                 let productBuy = [{
-                        productid: product.id, 
+                        productid: id, 
                         quantity: quantity
                 }];
 
-
                 console.log("productBuyproductBuy", productBuy);
-
 
                 let temp = {
                         userdata: { ...selectedAddress },
                         productdata: productBuy
                 }
-
-                console.log("mai yaha hu", temp);
-
 
                 fetch(`${constant.domain}/order/cart/ok`, {
                         method: "POST",
@@ -123,21 +118,9 @@ function Booking() {
                 }).then(res => {
                         return res.json();
                 }).then(data => {
-                        // console.log("POST", res);
-                        // let  data =   res.json();
-                        // console.log("data", data);
-                        // console.log("if else = ",  data.notes.shippingdetail.name);
-
-
                         if (!data.status == "created") {
                                 throw new Error(data.message || "Unable to create order");
                         }
-
-                        //     console.log("amount  =",data.amount);
-                        //     console.log("currency  =",data.currency);
-                        //     console.log("name  =",data.notes.shippingdetail.name);
-                        //     console.log("order_id:  =",data.id);
-
                         const script = document.createElement("script");
                         script.src = "https://checkout.razorpay.com/v1/checkout.js";
 
@@ -150,12 +133,6 @@ function Booking() {
                                         name: data.notes.shippingdetail.name,
                                         description: "Order Payment",
                                         order_id: data.id,
-
-                                        // handler: async function (paymentResponse) {
-                                        //   // Send these values to your backend
-                                        //   // to verify the payment signature.
-                                        //   console.log(paymentResponse);
-                                        // },
 
                                         handler: async function (paymentResponse) {
                                                 try {
@@ -178,71 +155,25 @@ function Booking() {
                                                                         data.message || "Payment verification failed"
                                                                 );
                                                         }
-
                                                         console.log("Payment verified:", data);
-
-                                                        // console.log("STEP 1: Before toast");
-
-
                                                         toast.success("Payment successful!");
-                                                        // console.log("STEP 2: Before deleting cart");
-
-                                                        // dispatch(deleteBuyCart(productBuy));
-                                                        // console.log("STEP 3: Before navigation");
-
                                                         navigate("/App/Orders");
-
-                                                        // console.log("STEP 4: Navigation called");
-
-                                                        // Show success message or navigate to your order page.
                                                 } catch (error) {
                                                         console.error("Payment verification error:", error);
                                                 }
                                         },
-
-
-
-
                                         theme: {
                                                 color: "#3399cc",
                                         },
                                 };
 
-
                                 const razorpay = new window.Razorpay(options);
                                 razorpay.open();
                         };
-
                         script.onerror = () => {
                                 alert("Unable to load Razorpay Checkout");
                         };
-
                         document.body.appendChild(script);
-
-
-                        // }).then(res => {
-                        //         console.log("POST2", res);
-                        //         const data = res;
-
-
-
-                        // if (res.modifiedCount >= 1) {
-                        //         navigate(`/App/Orders`);
-                        //         //  dispatch(userNotification("Carts purchased"))
-                        //         toast.success("Carts purchased");
-                        //         // console.log("selectedAddress= ",  cartDetails);
-                        //         setCartDetails(cartDetails.reduce((initial, ittr) => {
-                        //                 if (productBuy.some(e => e?.productid == ittr?.product_details[0]?._id)) {
-                        //                         return initial
-                        //                 }
-                        //                 return [...initial, ittr]
-                        //         }, []))
-                        //         dispatch(deleteBuyCart(productBuy));
-                        // } else {
-                        //         toast.error("something went wrong");
-                        //         //       alert("something went wrong");  
-                        // }
-
                 });
         })
 
