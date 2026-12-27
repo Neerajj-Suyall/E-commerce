@@ -33,21 +33,15 @@ function App() {
                         credentials: "include"
                 }).then(res => {
                         console.log("cart response =", res);
-
                         res.json();
-
-
                 }).then(res => {
                         console.log("cart response2 =", res);
-
-
                         if (res == null || res.length < 1) return
                         let temp = res.map(val => { return { ...val, status: true } })
-                        dispatch(cartValue(temp))
+                        dispatch(cartValue(temp.data.length))
                         console.log("temp= ", temp)
                         // toast.success(temp);
                         console.log("app.js = ", res);
-
                 });
         })();
 
