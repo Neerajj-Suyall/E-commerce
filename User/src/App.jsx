@@ -38,7 +38,7 @@ function App() {
                         console.log("cart response2 =", res);
                         if (res == null || res.length < 1) return
                         let temp = res.map(val => { return { ...val, status: true } })
-                        dispatch(cartValue(temp.data.length))
+                        dispatch(cartValue(temp.data))
                         console.log("temp= ", temp)
                         // toast.success(temp);
                         console.log("app.js = ", res);
