@@ -51,12 +51,15 @@ function Header({
         // }, [])
 
 
-        // useEffect(() => {
-        //         console.log("username", username);
-        //         console.log("redux", cartRedux.cartData);
+        useEffect(() => {
+                // console.log("username", username);
+
+                console.log("redux", cartRedux.cartData);
+                console.log("redux cart", cartRedux);
 
 
-        // }, [username, cartRedux.cartData])
+
+        }, [ cartRedux])
         return (
         <header className="fixed inset-x-0 top-0 z-50 border-b border-amber-200 bg-white/95 shadow-sm backdrop-blur">
 
