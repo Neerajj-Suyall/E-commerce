@@ -15,7 +15,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 function Booking() {
         const { id } = useParams();
-        const dispatch = useDispatch();
+        // const dispatch = useDispatch();
 
         const navigate = useNavigate();
 
@@ -96,20 +96,18 @@ function Booking() {
                 console.log("selectedAddress", selectedAddress);
                 if (selectedAddress == null) return
 
-                let cartBuy = cartRedux.reduce((initial, ittr) => {
-                        if (ittr.status == true) {
-                                initial.push({ productid: ittr.productid, quantity: ittr.quantity })
-                        }
-                        return initial;
-                }, [])
+                let productBuy = {
+                        productid: id._id, 
+                        quantity: quantity
+                };
 
 
-                console.log("cartBuycartBuy", cartBuy);
+                console.log("productBuyproductBuy", productBuy);
 
 
                 let temp = {
                         userdata: { ...selectedAddress },
-                        productdata: cartBuy
+                        productdata: productBuy
                 }
 
                 console.log("mai yaha hu", temp);
@@ -189,7 +187,7 @@ function Booking() {
                                                         toast.success("Payment successful!");
                                                         // console.log("STEP 2: Before deleting cart");
 
-                                                        dispatch(deleteBuyCart(cartBuy));
+                                                        // dispatch(deleteBuyCart(productBuy));
                                                         // console.log("STEP 3: Before navigation");
 
                                                         navigate("/App/Orders");
@@ -234,12 +232,12 @@ function Booking() {
                         //         toast.success("Carts purchased");
                         //         // console.log("selectedAddress= ",  cartDetails);
                         //         setCartDetails(cartDetails.reduce((initial, ittr) => {
-                        //                 if (cartBuy.some(e => e?.productid == ittr?.product_details[0]?._id)) {
+                        //                 if (productBuy.some(e => e?.productid == ittr?.product_details[0]?._id)) {
                         //                         return initial
                         //                 }
                         //                 return [...initial, ittr]
                         //         }, []))
-                        //         dispatch(deleteBuyCart(cartBuy));
+                        //         dispatch(deleteBuyCart(productBuy));
                         // } else {
                         //         toast.error("something went wrong");
                         //         //       alert("something went wrong");  
