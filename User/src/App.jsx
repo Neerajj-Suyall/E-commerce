@@ -33,7 +33,7 @@ function App() {
                         credentials: "include"
                 }).then(res => {
                         console.log("cart response =", res);
-                        res.json();
+                        return  res.json();
                 }).then(res => {
                         console.log("cart response2 =", res);
                         if (res == null || res.length < 1) return
