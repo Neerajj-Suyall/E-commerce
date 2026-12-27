@@ -36,6 +36,7 @@ function App() {
                         return  res.json();
                 }).then(res => {
                         console.log("cart response2 =", res);
+                        console.log("cart response data =", temp.data);
                         if (res == null || res.length < 1) return
                         let temp = res.map(val => { return { ...val, status: true } })
                         dispatch(cartValue(temp.data))
