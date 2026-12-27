@@ -96,10 +96,10 @@ function Booking() {
                 console.log("selectedAddress", selectedAddress);
                 if (selectedAddress == null) return
 
-                let productBuy = {
+                let productBuy = [{
                         productid: id._id, 
                         quantity: quantity
-                };
+                }];
 
 
                 console.log("productBuyproductBuy", productBuy);
