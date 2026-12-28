@@ -30,7 +30,8 @@ const router = createBrowserRouter(
 
             </Route>
         </>
-    )
+    ),
+    { basename: '/admin' }
 )
 
 
